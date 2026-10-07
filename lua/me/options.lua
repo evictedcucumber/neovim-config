@@ -13,6 +13,7 @@ vim.o.termguicolors = true -- enable 24-bit colors
 vim.o.signcolumn = 'yes' -- always display sign column
 vim.o.colorcolumn = '80' -- set colour column to 80 columns
 vim.o.showmode = false -- do not show current mode in cmdline
+vim.o.laststatus = 3 -- single global statusline
 vim.o.winborder = 'rounded' -- default border for floating windows
 vim.o.pumheight = 10 -- popup menu height
 vim.o.redrawtime = 10000 -- time for syntax highlighting redraw
@@ -23,7 +24,7 @@ vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' } -- the character
 
 -- file handling
 vim.o.writebackup = false -- disable backup before overwrite
-vim.o.swapfile = false -- disable swapfile
+vim.o.swapfile = true -- keep swapfiles (in stdpath('state')/swap) for crash recovery
 vim.o.undofile = true -- enable undofile
 vim.o.updatetime = 300 -- time to trigger "CursorHold"
 vim.o.timeoutlen = 500 -- time to wait for mapped sequence
@@ -41,15 +42,13 @@ vim.o.tabstop = 4 -- width of tab character
 vim.o.shiftwidth = 4 -- width of single level of indentation
 vim.o.softtabstop = 4 -- width of soft tabs
 vim.o.expandtab = true -- convert tab characters to equivalent spaces
-vim.o.smarttab = false -- disable smart tabbing
 
 -- indentation
-vim.o.smartindent = true -- smart auto indenting
+vim.o.smartindent = true -- smart auto indenting (overridden by treesitter indentexpr)
 vim.o.breakindent = false -- disable same indent line breaking
 
 -- grep
-vim.o.grepprg = 'rg --vimgrep' -- use ripgrep as default grep
-vim.o.grepformat = '%f:%l:%c:%m' -- filename, line number, column number, content
+vim.o.grepprg = 'rg --vimgrep' -- ripgrep, respecting .gitignore (nvim's default adds `-uu`)
 
 -- search
 vim.o.ignorecase = true -- ignore case when searching
@@ -58,8 +57,6 @@ vim.o.hlsearch = false -- do not highlight search results
 vim.o.inccommand = 'split' -- show substitution inside split
 
 -- behaviour
-vim.opt.iskeyword:append('-') -- make `-` part of word
-vim.opt.path:append('**') -- search within subfolders
 vim.o.mouse = '' -- disable mouse
 vim.o.wildmode = 'longest:full,full' -- completion mode for cmdline
 vim.o.wildignorecase = true -- case-insensitive completion for cmdline

@@ -1,7 +1,15 @@
-vim.keymap.del('n', 'gra')
-vim.keymap.del('n', 'grr')
-vim.keymap.del('n', 'gri')
-vim.keymap.del('n', 'grn')
+-- remove the default `gr*` LSP maps so the buffer-local `gr` (references)
+-- below fires immediately; pcall in case a future release drops any of them
+for _, map in ipairs({
+    { { 'n', 'x' }, 'gra' },
+    { 'n', 'grn' },
+    { 'n', 'grr' },
+    { 'n', 'gri' },
+    { 'n', 'grt' },
+    { 'n', 'grx' },
+}) do
+    pcall(vim.keymap.del, map[1], map[2])
+end
 
 vim.diagnostic.config({
     severity_sort = true,
@@ -48,13 +56,15 @@ vim.api.nvim_create_autocmd('LspAttach', {
         vim.keymap.set('n', 'gd', function()
             require('snacks').picker.lsp_definitions()
         end, opts('[G]o to LSP [D]efinition'))
-        vim.keymap.set('n', 'gt', function()
+        -- `gy`/`gI` rather than `gt`/`gi`, which would shadow the builtin
+        -- next-tab and insert-at-last-insert-position
+        vim.keymap.set('n', 'gy', function()
             require('snacks').picker.lsp_type_definitions()
-        end, opts('[G]o to LSP [T]ype Definition'))
+        end, opts('[G]o to LSP T[y]pe Definition'))
         vim.keymap.set('n', 'gD', function()
             require('snacks').picker.lsp_declarations()
         end, opts('[G]o to LSP [D]eclaration'))
-        vim.keymap.set('n', 'gi', function()
+        vim.keymap.set('n', 'gI', function()
             require('snacks').picker.lsp_implementations()
         end, opts('[G]o to [I]mplementation'))
         vim.keymap.set('n', 'gr', function()
@@ -67,7 +77,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
             opts('LSP [R]e[n]ame')
         )
         vim.keymap.set(
-            { 'n', 'v' },
+            { 'n', 'x' },
             '<leader>ca',
             vim.lsp.buf.code_action,
             opts('Show LSP [C]ode [A]ctions')
@@ -83,27 +93,36 @@ vim.api.nvim_create_autocmd('LspAttach', {
             vim.diagnostic.setloclist()
         end, opts('Show all [D]iagnostics'))
 
-        -- hide diagnostics while typing; clear first so a second client
-        -- attaching to the same buffer doesn't duplicate these
-        vim.api.nvim_clear_autocmds({
-            group = lsp_augroup,
-            buffer = bufnr,
-            event = { 'InsertEnter', 'InsertLeave' },
-        })
-        vim.api.nvim_create_autocmd('InsertEnter', {
-            buffer = bufnr,
-            group = lsp_augroup,
-            callback = function()
-                vim.diagnostic.enable(false, { bufnr = bufnr })
-            end,
-        })
-        vim.api.nvim_create_autocmd('InsertLeave', {
-            buffer = bufnr,
-            group = lsp_augroup,
-            callback = function()
-                vim.diagnostic.enable(true, { bufnr = bufnr })
-            end,
-        })
+        vim.keymap.set('n', '<leader>ss', function()
+            require('snacks').picker.lsp_symbols()
+        end, opts('[S]earch Document [S]ymbols'))
+        vim.keymap.set('n', '<leader>sS', function()
+            require('snacks').picker.lsp_workspace_symbols()
+        end, opts('[S]earch Workspace [S]ymbols'))
+
+        if client:supports_method('textDocument/inlayHint', bufnr) then
+            vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
+        end
+
+        if client:supports_method('textDocument/codeLens', bufnr) then
+            vim.lsp.codelens.enable(true, { bufnr = bufnr })
+            vim.keymap.set(
+                'n',
+                '<leader>cl',
+                vim.lsp.codelens.run,
+                opts('Run [C]ode[L]ens')
+            )
+        end
+
+        -- fold with LSP folding ranges where treesitter isn't active
+        if
+            client:supports_method('textDocument/foldingRange', bufnr)
+            and not vim.treesitter.highlighter.active[bufnr]
+        then
+            for _, win in ipairs(vim.fn.win_findbuf(bufnr)) do
+                vim.wo[win][0].foldexpr = 'v:lua.vim.lsp.foldexpr()'
+            end
+        end
 
         if client:supports_method('textDocument/documentHighlight', bufnr) then
             vim.api.nvim_clear_autocmds({
@@ -127,6 +146,18 @@ vim.api.nvim_create_autocmd('LspAttach', {
 vim.api.nvim_create_autocmd('LspDetach', {
     group = lsp_augroup,
     callback = function(ev)
+        -- keep document highlighting if another attached client provides it
+        for _, other in ipairs(vim.lsp.get_clients({ bufnr = ev.buf })) do
+            if
+                other.id ~= ev.data.client_id
+                and other:supports_method(
+                    'textDocument/documentHighlight',
+                    ev.buf
+                )
+            then
+                return
+            end
+        end
         vim.lsp.util.buf_clear_references(ev.buf)
         vim.api.nvim_clear_autocmds({
             group = highlight_augroup,
@@ -135,31 +166,36 @@ vim.api.nvim_create_autocmd('LspDetach', {
     end,
 })
 
-vim.lsp.config('powershell_es', {
-    bundle_path = (function()
-        local exe = vim.fn.exepath('powershell-editor-services')
-        if exe == '' then
-            vim.notify(
-                'powershell_es: `powershell-editor-services` not found on $PATH',
-                vim.log.levels.WARN
-            )
-            return nil
-        end
-        -- exe = $out/bin/powershell-editor-services
-        local out_path = vim.fn.fnamemodify(exe, ':h:h') -- -> $out
-        return out_path .. '/lib/powershell-editor-services'
-    end)(),
-})
+-- don't use a project-local `node_modules/.bin/yaml-language-server` (as the
+-- upstream lsp/yamlls.lua does): opening a YAML file in an untrusted repo
+-- would execute code from it
+vim.lsp.config('yamlls', { cmd = { 'yaml-language-server', '--stdio' } })
 
-vim.lsp.enable({
+-- servers whose binary isn't on $PATH are skipped (logged to `:LspLog`, not
+-- shown), so they can all be enabled unconditionally
+local servers = {
     'ansiblels',
     'autotools_ls',
+    'bashls',
     'hyprls',
     'lua_ls',
     'marksman',
     'nixd',
-    'powershell_es',
     'pyright',
     'taplo',
     'yamlls',
-})
+}
+
+-- powershell_es builds its command from `bundle_path`, which the nix package
+-- puts at $out/lib/powershell-editor-services (exe is
+-- $out/bin/powershell-editor-services); only enable it when installed
+local pwsh_es = vim.fn.exepath('powershell-editor-services')
+if pwsh_es ~= '' then
+    vim.lsp.config('powershell_es', {
+        bundle_path = vim.fn.fnamemodify(pwsh_es, ':h:h')
+            .. '/lib/powershell-editor-services',
+    })
+    table.insert(servers, 'powershell_es')
+end
+
+vim.lsp.enable(servers)

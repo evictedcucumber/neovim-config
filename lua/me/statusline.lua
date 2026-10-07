@@ -1,7 +1,20 @@
 local M = {}
 
 local palette, bg_base
-local last_mode_key
+
+-- mode -> { label, dracula palette key }
+local mode_map = {
+    n = { 'NORMAL', 'pink' },
+    i = { 'INSERT', 'green' },
+    v = { 'VISUAL', 'purple' },
+    V = { 'V-LINE', 'purple' },
+    ['\22'] = { 'V-BLOCK', 'purple' },
+    s = { 'SELECT', 'purple' },
+    S = { 'S-LINE', 'purple' },
+    R = { 'REPLACE', 'orange' },
+    c = { 'COMMAND', 'red' },
+    t = { 'TERMINAL', 'red' },
+}
 
 -- dracula may not be on the runtimepath yet (e.g. `plugin/*.lua` auto-sourcing
 -- can trigger a redraw, via vim.pack's own install notifications, before
@@ -32,54 +45,52 @@ local function init()
         'MeStatusInactive',
         { bg = bg_base, fg = palette.comment }
     )
+
+    -- one A/B group pair per mode colour, defined up front so render() only
+    -- switches group names instead of calling nvim_set_hl mid-redraw
+    local colour_keys = { pink = true }
+    for _, entry in pairs(mode_map) do
+        colour_keys[entry[2]] = true
+    end
+    for key in pairs(colour_keys) do
+        local colour = palette[key]
+        vim.api.nvim_set_hl(
+            0,
+            'MeStatusModeA_' .. key,
+            { bg = colour, fg = palette.bg, bold = true }
+        )
+        vim.api.nvim_set_hl(
+            0,
+            'MeStatusModeB_' .. key,
+            { bg = palette.selection, fg = colour }
+        )
+    end
     return true
 end
-
--- mode -> { label, dracula palette key }
-local mode_map = {
-    n = { 'NORMAL', 'pink' },
-    i = { 'INSERT', 'green' },
-    v = { 'VISUAL', 'purple' },
-    V = { 'V-LINE', 'purple' },
-    ['\22'] = { 'V-BLOCK', 'purple' },
-    s = { 'SELECT', 'purple' },
-    S = { 'S-LINE', 'purple' },
-    R = { 'REPLACE', 'orange' },
-    c = { 'COMMAND', 'red' },
-    t = { 'TERMINAL', 'red' },
-}
 
 local function mode_info()
     local m = vim.fn.mode()
     local entry = mode_map[m] or mode_map[m:sub(1, 1)]
     if not entry then
-        return { name = m:upper(), color = palette.pink }
+        return { name = m:upper(), key = 'pink' }
     end
-    return { name = entry[1], color = palette[entry[2]] }
-end
-
-local function update_mode_hl(key, color)
-    if key == last_mode_key then
-        return
-    end
-    last_mode_key = key
-    vim.api.nvim_set_hl(
-        0,
-        'MeStatusModeA',
-        { bg = color, fg = palette.bg, bold = true }
-    )
-    vim.api.nvim_set_hl(
-        0,
-        'MeStatusModeB',
-        { bg = palette.selection, fg = color }
-    )
+    return { name = entry[1], key = entry[2] }
 end
 
 -- `:colorscheme` clears custom highlight groups; re-create them on next render
 vim.api.nvim_create_autocmd('ColorScheme', {
     group = vim.api.nvim_create_augroup('MeStatuslineColors', { clear = true }),
     callback = function()
-        palette, last_mode_key = nil, nil
+        palette = nil
+    end,
+})
+
+-- the statusline isn't always redrawn on mode changes (e.g. entering the
+-- cmdline), so force it to keep the mode segment accurate
+vim.api.nvim_create_autocmd('ModeChanged', {
+    group = vim.api.nvim_create_augroup('MeStatuslineMode', { clear = true }),
+    callback = function()
+        vim.cmd.redrawstatus()
     end,
 })
 
@@ -183,20 +194,24 @@ function M.render()
     end
 
     local mode = mode_info()
-    update_mode_hl(mode.name, mode.color)
+    local hl_a = '%#MeStatusModeA_' .. mode.key .. '#'
+    local hl_b = '%#MeStatusModeB_' .. mode.key .. '#'
 
     return table.concat({
-        '%#MeStatusModeA# ',
+        hl_a,
+        ' ',
         mode.name,
         ' ',
-        '%#MeStatusModeB#',
+        hl_b,
         branch(),
         '%#MeStatusC# %f %m',
         '%=',
         '%#MeStatusC#',
         diagnostics(0),
-        '%#MeStatusModeB# %y ',
-        '%#MeStatusModeA# %l:%c %p%% ',
+        hl_b,
+        ' %y ',
+        hl_a,
+        ' %l:%c %p%% ',
     })
 end
 

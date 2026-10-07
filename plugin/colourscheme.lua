@@ -1,6 +1,8 @@
 local pack = require('pack')
 
-if not pack.add('dracula', 'vim', { name = 'dracula', requireable = false }) then
+if
+    not pack.add('dracula', 'vim', { name = 'dracula', requireable = false })
+then
     return
 end
 

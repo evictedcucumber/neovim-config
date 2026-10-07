@@ -35,7 +35,61 @@ vim.api.nvim_create_autocmd('PackChanged', {
         local name, kind = ev.data.spec.name, ev.data.kind
 
         if name == 'nvim-treesitter' and kind == 'update' then
+            if not ev.data.active then
+                vim.cmd.packadd('nvim-treesitter')
+            end
             require('nvim-treesitter').update():wait()
         end
+    end,
+})
+
+-- treat `-` as part of a word only where it's an identifier character
+vim.api.nvim_create_autocmd('FileType', {
+    group = vim.api.nvim_create_augroup('DashKeyword', { clear = true }),
+    pattern = {
+        'bash',
+        'clojure',
+        'css',
+        'fennel',
+        'fish',
+        'html',
+        'less',
+        'lisp',
+        'nix',
+        'scheme',
+        'scss',
+        'sh',
+        'toml',
+        'yaml',
+        'yaml.ansible',
+        'zsh',
+    },
+    callback = function()
+        vim.opt_local.iskeyword:append('-')
+    end,
+})
+
+-- don't persist undo history, swapfiles or registers (shada) for files that
+-- are likely to hold secrets: pass/gopass/sops temp files, encrypted files
+local secret_patterns = {
+    '/tmp/*',
+    '/dev/shm/*',
+    '/run/user/*',
+    '*.gpg',
+    '*.asc',
+    '*.age',
+}
+if vim.env.TMPDIR and not vim.startswith(vim.env.TMPDIR, '/tmp') then
+    table.insert(secret_patterns, vim.fs.joinpath(vim.env.TMPDIR, '*'))
+end
+vim.api.nvim_create_autocmd({ 'BufReadPre', 'BufNewFile' }, {
+    group = vim.api.nvim_create_augroup('SecretFiles', { clear = true }),
+    pattern = secret_patterns,
+    callback = function(ev)
+        vim.bo[ev.buf].undofile = false
+        vim.bo[ev.buf].swapfile = false
+        -- 'shada' is global: once a secret file is opened, don't write
+        -- registers/history from this session to disk
+        vim.o.shada = ''
     end,
 })

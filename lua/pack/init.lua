@@ -42,12 +42,13 @@ M.add = function(author, plugin, opts)
         ---@type string
         local to_require = opts_safe.name or plugin:gsub('%.nvim$', '')
 
-        local required = pcall(require, to_require)
+        local required, require_err = pcall(require, to_require)
         if not required then
             vim.notify(
-                ('pack.add: could not require "%s" (require name "%s")'):format(
+                ('pack.add: could not require "%s" (require name "%s"): %s'):format(
                     plugin,
-                    to_require
+                    to_require,
+                    require_err
                 ),
                 vim.log.levels.ERROR
             )

@@ -9,18 +9,15 @@ vim.bo.tabstop = 2
 vim.bo.shiftwidth = 2
 vim.bo.softtabstop = 2
 
-vim.keymap.set(
-    { 'n', 'x', 'o' },
-    'j',
-    'gj',
-    { buffer = true, noremap = true, silent = true }
-)
-vim.keymap.set(
-    { 'n', 'x', 'o' },
-    'k',
-    'gk',
-    { buffer = true, noremap = true, silent = true }
-)
+-- move by screen line unless given a count (keeps `5j` with relativenumber);
+-- not mapped in operator-pending mode, where gj/gk are charwise and would
+-- break linewise `dj`/`yk`
+vim.keymap.set({ 'n', 'x' }, 'j', function()
+    return vim.v.count == 0 and 'gj' or 'j'
+end, { buffer = true, expr = true, silent = true })
+vim.keymap.set({ 'n', 'x' }, 'k', function()
+    return vim.v.count == 0 and 'gk' or 'k'
+end, { buffer = true, expr = true, silent = true })
 vim.keymap.set(
     { 'n', 'x', 'o' },
     '0',

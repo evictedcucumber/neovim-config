@@ -56,7 +56,9 @@ vim.api.nvim_create_autocmd('FileType', {
         if not pcall(vim.treesitter.start, ev.buf) then
             return
         end
-        vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+        for _, win in ipairs(vim.fn.win_findbuf(ev.buf)) do
+            vim.wo[win][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+        end
         vim.bo[ev.buf].indentexpr =
             'v:lua.require"nvim-treesitter".indentexpr()'
     end,

@@ -11,9 +11,12 @@ require('render-markdown').setup({
 })
 
 local hostname = vim.fn.hostname()
-local vault_path = hostname == 'seamoth' and '~/Documents/My Obsidian Vault'
-    or hostname == 'snowfox' and '~/myvault'
-    or ''
+-- normalize to expand `~`, which vim.uv.fs_stat doesn't do
+local vault_path = vim.fs.normalize(
+    hostname == 'seamoth' and '~/Documents/My Obsidian Vault'
+        or hostname == 'snowfox' and '~/myvault'
+        or ''
+)
 local vault_stat = vim.uv.fs_stat(vault_path)
 if vault_stat and vault_stat.type == 'directory' then
     if pack.add('obsidian-nvim', 'obsidian.nvim') then
