@@ -17,6 +17,7 @@ first start and pinned in `nvim-pack-lock.json`; update with
 | `lua/me/ui/`              | Statusline and the shared dracula palette helper              |
 | `lua/me/lsp/`             | Diagnostics, LspAttach keymaps, progress, server list         |
 | `lua/me/latex.lua`        | latexmk build/view/clean tool (attached from `after/ftplugin/`) |
+| `lua/me/ledger.lua`       | hledger check diagnostics on open/save (attached from `after/ftplugin/`) |
 | `lsp/`                    | Language server configs, copied from nvim-lspconfig           |
 | `after/ftdetect/`         | Extra filetype detection                                      |
 | `after/ftplugin/`         | Filetype-local settings and buffer-local maps                 |

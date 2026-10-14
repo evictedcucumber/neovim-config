@@ -75,6 +75,8 @@ require('blink.cmp').setup({
             -- personal snippets live in snippets/ (see snippets/package.json)
             tex = { inherit_defaults = true, 'snippets' },
             plaintex = { inherit_defaults = true, 'snippets' },
+            -- vim-ledger's omnifunc (see after/ftplugin/ledger.lua)
+            ledger = { inherit_defaults = true, 'omni' },
         },
         providers = {
             lazydev = {
