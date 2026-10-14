@@ -18,7 +18,9 @@ vim.b.ledger_main = main
 if vim.b.ledger_bin and vim.b.ledger_bin ~= 0 then
     local file = vim.b.ledger_bin .. ' -f ' .. vim.fn.shellescape(main)
     if vim.b.ledger_is_hledger == 1 then
-        vim.b.ledger_accounts_cmd = file .. ' accounts --forecast'
+        -- skip accounts declared with a `closed:` tag
+        vim.b.ledger_accounts_cmd = file
+            .. ' accounts --forecast not:tag:closed'
         vim.b.ledger_descriptions_cmd = file .. ' descriptions'
         -- in a main.journal ledger, match its pre-commit check: declared
         -- accounts/commodities only
