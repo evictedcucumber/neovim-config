@@ -17,10 +17,29 @@ require('conform').setup({
         json = { 'prettierd' },
         jsonc = { 'prettierd' },
         rust = { 'rustfmt' },
+        tex = { 'treefmt', 'tex-fmt', stop_after_first = true },
+        plaintex = { 'treefmt', 'tex-fmt', stop_after_first = true },
         nix = { lsp_format = 'first' },
         ps1 = { lsp_format = 'first' },
         python = { 'ruff_organize_imports', 'ruff_format' },
         ['_'] = { 'trim_whitespace' },
+    },
+    formatters = {
+        -- format exactly as `nix fmt` does: a project's treefmt (e.g. the
+        -- treefmt-with-config from a direnv dev shell) carries its own
+        -- formatter list and settings, which bare tex-fmt wouldn't see;
+        -- stats go to stderr, `--quiet` silences them anyway
+        treefmt = {
+            command = 'treefmt',
+            args = { '--quiet', '--stdin', '$FILENAME' },
+            stdin = true,
+            cwd = require('conform.util').root_file({
+                'treefmt.toml',
+                '.treefmt.toml',
+                'flake.nix',
+            }),
+            require_cwd = true,
+        },
     },
     -- disable with `vim.g.disable_autoformat` (all buffers) or
     -- `vim.b.disable_autoformat` (one buffer), e.g. via `<leader>uf`/`<leader>uF`

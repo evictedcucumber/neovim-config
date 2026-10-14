@@ -5,6 +5,8 @@ if not pack.add('nvim-mini', 'mini.nvim', { requireable = false }) then
 end
 
 require('mini.icons').setup({})
+-- serve plugins that only know nvim-web-devicons (e.g. which-key's health check)
+MiniIcons.mock_nvim_web_devicons()
 require('mini.ai').setup({})
 require('mini.align').setup({})
 require('mini.move').setup({})

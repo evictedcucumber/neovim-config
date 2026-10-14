@@ -1,0 +1,9 @@
+{
+  "name": "me-snippets",
+  "description": "Personal snippets, loaded by blink.cmp's snippets source",
+  "contributes": {
+    "snippets": [
+      { "language": ["tex", "plaintex"], "path": "./tex.json" }
+    ]
+  }
+}

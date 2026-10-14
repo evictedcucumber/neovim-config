@@ -70,7 +70,12 @@ require('blink.cmp').setup({
     },
     sources = {
         default = { 'lsp', 'buffer', 'path' },
-        per_filetype = { lua = { inherit_defaults = true, 'lazydev' } },
+        per_filetype = {
+            lua = { inherit_defaults = true, 'lazydev' },
+            -- personal snippets live in snippets/ (see snippets/package.json)
+            tex = { inherit_defaults = true, 'snippets' },
+            plaintex = { inherit_defaults = true, 'snippets' },
+        },
         providers = {
             lazydev = {
                 name = 'LazyDev',

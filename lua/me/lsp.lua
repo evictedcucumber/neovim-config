@@ -183,6 +183,7 @@ local servers = {
     'nixd',
     'pyright',
     'taplo',
+    'texlab',
     'yamlls',
 }
 

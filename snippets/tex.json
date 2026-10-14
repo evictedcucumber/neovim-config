@@ -1,0 +1,78 @@
+{
+  "Environment": {
+    "prefix": "beg",
+    "body": ["\\\\begin{${1:env}}", "\t$0", "\\\\end{$1}"],
+    "description": "\\begin{...} ... \\end{...}"
+  },
+  "Section": {
+    "prefix": "sec",
+    "body": ["\\\\section{${1:Title}}", "", "$0"],
+    "description": "\\section"
+  },
+  "CV entry (CV and resume)": {
+    "prefix": "cventry*",
+    "body": [
+      "\\\\cventry*{${1:Title}}{${2:Organisation}}",
+      "{${3:Dates}}{${4:Location}}{",
+      "\t\\\\begin{highlights}",
+      "\t\t\\\\point*{$0}",
+      "\t\\\\end{highlights}",
+      "}"
+    ],
+    "description": "cv.cls: starred entry, shown in the CV and the resume"
+  },
+  "CV entry (CV only)": {
+    "prefix": "cventry",
+    "body": [
+      "\\\\cventry{${1:Title}}{${2:Organisation}}",
+      "{${3:Dates}}{${4:Location}}{",
+      "\t\\\\begin{highlights}",
+      "\t\t\\\\point{$0}",
+      "\t\\\\end{highlights}",
+      "}"
+    ],
+    "description": "cv.cls: entry shown in the full CV only"
+  },
+  "Highlights": {
+    "prefix": "highlights",
+    "body": ["\\\\begin{highlights}", "\t\\\\point${1:*}{$0}", "\\\\end{highlights}"],
+    "description": "cv.cls: bullet list of \\point{...}"
+  },
+  "Point": {
+    "prefix": "point",
+    "body": ["\\\\point${1:*}{$0}"],
+    "description": "cv.cls: bullet point (starred: in the resume too)"
+  },
+  "Skill": {
+    "prefix": "cvskill",
+    "body": ["\\\\cvskill${1:*}{${2:Category}}{${0:Skills}}"],
+    "description": "cv.cls: skills line (starred: in the resume too)"
+  },
+  "Certification": {
+    "prefix": "cvitem",
+    "body": ["\\\\cvitem${1:*}{${2:Year}}{${3:Certification}}{${0:Issuer}}"],
+    "description": "cv.cls: certification (starred: in the resume too)"
+  },
+  "Referee": {
+    "prefix": "cvreferee",
+    "body": [
+      "\\\\cvreferee{${1:Name}}{${2:Job title, Company}}{${3:Relationship}}{${4:Email}}{${0:Phone}}"
+    ],
+    "description": "cv.cls: referee"
+  },
+  "CV only": {
+    "prefix": "cvonly",
+    "body": ["\\\\cvonly{$0}"],
+    "description": "cv.cls: text shown in the full CV only"
+  },
+  "Resume only": {
+    "prefix": "resumeonly",
+    "body": ["\\\\resumeonly{$0}"],
+    "description": "cv.cls: text shown in the resume only"
+  },
+  "Link": {
+    "prefix": "link",
+    "body": ["\\\\link{${0:example.com/page}}"],
+    "description": "cvcommon.sty: link printed without https://"
+  }
+}
