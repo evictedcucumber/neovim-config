@@ -1,4 +1,4 @@
-local pack = require('pack')
+local pack = require('me.pack')
 
 if not pack.add('stevearc', 'conform.nvim') then
     return
@@ -53,3 +53,31 @@ require('conform').setup({
 vim.keymap.set('n', '<leader>fm', function()
     require('conform').format(conform_format_opts)
 end, { desc = '[F]or[m]at Buffer' })
+
+-- toggles for the format-on-save switches above
+local has_snacks, snacks = pcall(require, 'snacks')
+if has_snacks then
+    local toggle = snacks.toggle
+    toggle
+        .new({
+            name = 'Format on Save (global)',
+            get = function()
+                return not vim.g.disable_autoformat
+            end,
+            set = function(state)
+                vim.g.disable_autoformat = not state
+            end,
+        })
+        :map('<leader>uf')
+    toggle
+        .new({
+            name = 'Format on Save (buffer)',
+            get = function()
+                return not vim.b.disable_autoformat
+            end,
+            set = function(state)
+                vim.b.disable_autoformat = not state
+            end,
+        })
+        :map('<leader>uF')
+end

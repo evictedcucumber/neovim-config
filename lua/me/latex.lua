@@ -193,33 +193,33 @@ local function clean(bufnr)
     end)
 end
 
-vim.api.nvim_create_autocmd('FileType', {
-    group = vim.api.nvim_create_augroup('me_latex', { clear = true }),
-    pattern = { 'tex', 'plaintex' },
-    callback = function(ev)
-        local function map(lhs, fn, desc)
-            vim.keymap.set('n', lhs, function()
-                fn(ev.buf)
-            end, { buffer = ev.buf, desc = desc })
-        end
-        map('<leader>ll', function(buf)
-            run(buf, true)
-        end, '[L]aTeX Toggle Continuous Bui[l]d')
-        map('<leader>lb', function(buf)
-            run(buf, false)
-        end, '[L]aTeX [B]uild Once')
-        map('<leader>lv', view, '[L]aTeX [V]iew PDF')
-        map('<leader>lo', function(buf)
-            show_output((project(buf)))
-        end, '[L]aTeX Build [O]utput')
-        map('<leader>lc', clean, '[L]aTeX [C]lean Aux Files')
+local M = {}
 
-        local ok, wk = pcall(require, 'which-key')
-        if ok then
-            wk.add({ { '<leader>l', group = '[L]aTeX', buffer = ev.buf } })
-        end
-    end,
-})
+--- Set the buffer-local latexmk maps (and which-key group) on `bufnr`.
+---@param bufnr integer
+function M.attach(bufnr)
+    local function map(lhs, fn, desc)
+        vim.keymap.set('n', lhs, function()
+            fn(bufnr)
+        end, { buffer = bufnr, desc = desc })
+    end
+    map('<leader>ll', function(buf)
+        run(buf, true)
+    end, '[L]aTeX Toggle Continuous Bui[l]d')
+    map('<leader>lb', function(buf)
+        run(buf, false)
+    end, '[L]aTeX [B]uild Once')
+    map('<leader>lv', view, '[L]aTeX [V]iew PDF')
+    map('<leader>lo', function(buf)
+        show_output((project(buf)))
+    end, '[L]aTeX Build [O]utput')
+    map('<leader>lc', clean, '[L]aTeX [C]lean Aux Files')
+
+    local ok, wk = pcall(require, 'which-key')
+    if ok then
+        wk.add({ { '<leader>l', group = '[L]aTeX', buffer = bufnr } })
+    end
+end
 
 -- don't leave `latexmk -pvc` running after nvim exits
 vim.api.nvim_create_autocmd('VimLeavePre', {
@@ -230,3 +230,5 @@ vim.api.nvim_create_autocmd('VimLeavePre', {
         end
     end,
 })
+
+return M

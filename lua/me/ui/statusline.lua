@@ -16,25 +16,21 @@ local mode_map = {
     t = { 'TERMINAL', 'red' },
 }
 
--- dracula may not be on the runtimepath yet (e.g. `plugin/*.lua` auto-sourcing
--- can trigger a redraw, via vim.pack's own install notifications, before
--- `plugin/colourscheme.lua` has run) so this must tolerate being called early
--- and retry on a later render() instead of throwing, which would otherwise
--- reset 'statusline' to its default for the rest of the session.
+-- dracula may not be loaded yet (e.g. a redraw triggered by vim.pack's own
+-- install notifications can happen before `me.plugins.colourscheme` has run)
+-- so this must tolerate being called early and retry on a later render()
+-- instead of throwing, which would otherwise reset 'statusline' to its
+-- default for the rest of the session.
 local function init()
     if palette then
         return true
     end
-    -- set by dracula/vim's autoload script once the colorscheme has loaded;
-    -- entries are `{ hex, cterm }` pairs, so keep just the hex
-    local p = vim.g['dracula#palette']
+    -- only available once the colorscheme has loaded
+    local p = require('me.ui.dracula').palette()
     if not p then
         return false
     end
-    palette = {}
-    for k, v in pairs(p) do
-        palette[k] = type(v) == 'table' and v[1] or v
-    end
+    palette = p
 
     local transparency = vim.g.dracula_colorterm == 0
     bg_base = transparency and 'NONE' or palette.bgdark
@@ -163,7 +159,7 @@ local diagnostic_severities = {
 
 local function diagnostics(bufnr)
     local counts = vim.diagnostic.count(bufnr)
-    -- reuse the sign icons configured in me.lsp
+    -- reuse the sign icons configured in me.lsp.diagnostics
     local signs = vim.diagnostic.config().signs
     local icons = type(signs) == 'table' and signs.text or {}
     local parts = {}
@@ -215,6 +211,6 @@ function M.render()
     })
 end
 
-vim.o.statusline = '%!v:lua.require("me.statusline").render()'
+vim.o.statusline = '%!v:lua.require("me.ui.statusline").render()'
 
 return M

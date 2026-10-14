@@ -1,4 +1,4 @@
-local pack = require('pack')
+local pack = require('me.pack')
 
 if
     not pack.add('dracula', 'vim', { name = 'dracula', requireable = false })
@@ -14,9 +14,9 @@ vim.api.nvim_create_autocmd('ColorScheme', {
     group = vim.api.nvim_create_augroup('me_dracula', { clear = true }),
     pattern = 'dracula',
     callback = function()
-        local c = {}
-        for k, v in pairs(vim.g['dracula#palette']) do
-            c[k] = type(v) == 'table' and v[1] or v
+        local c = require('me.ui.dracula').palette()
+        if not c then
+            return
         end
         local highlights = {
             SnacksPickerBorder = { fg = c.comment },

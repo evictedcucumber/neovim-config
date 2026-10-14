@@ -1,4 +1,4 @@
-local pack = require('pack')
+local pack = require('me.pack')
 
 if not pack.add('folke', 'snacks.nvim') then
     return
@@ -30,33 +30,6 @@ require('snacks').setup({
     -- render-markdown handles LaTeX math; snacks rendering it too conflicts
     image = { enabled = true, math = { enabled = false } },
     notifier = { enabled = true },
-})
-
--- LSP progress via the notifier, replacing fidget.nvim
-vim.api.nvim_create_autocmd('LspProgress', {
-    group = vim.api.nvim_create_augroup('me_lsp_progress', { clear = true }),
-    callback = function(ev)
-        local spinner = {
-            '⠋',
-            '⠙',
-            '⠹',
-            '⠸',
-            '⠼',
-            '⠴',
-            '⠦',
-            '⠧',
-            '⠇',
-            '⠏',
-        }
-        vim.notify(vim.lsp.status(), 'info', {
-            id = 'lsp_progress',
-            title = 'LSP Progress',
-            opts = function(notif)
-                notif.icon = ev.data.params.value.kind == 'end' and ' '
-                    or spinner[math.floor(vim.uv.hrtime() / (1e6 * 80)) % #spinner + 1]
-            end,
-        })
-    end,
 })
 
 vim.keymap.set('n', '-', function()
@@ -104,25 +77,3 @@ end, { desc = '[G]it [L]og' })
 local toggle = require('snacks').toggle
 toggle.inlay_hints():map('<leader>uh')
 toggle.diagnostics():map('<leader>ud')
-toggle
-    .new({
-        name = 'Format on Save (global)',
-        get = function()
-            return not vim.g.disable_autoformat
-        end,
-        set = function(state)
-            vim.g.disable_autoformat = not state
-        end,
-    })
-    :map('<leader>uf')
-toggle
-    .new({
-        name = 'Format on Save (buffer)',
-        get = function()
-            return not vim.b.disable_autoformat
-        end,
-        set = function(state)
-            vim.b.disable_autoformat = not state
-        end,
-    })
-    :map('<leader>uF')

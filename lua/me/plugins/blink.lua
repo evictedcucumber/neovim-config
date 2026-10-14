@@ -1,4 +1,4 @@
-local pack = require('pack')
+local pack = require('me.pack')
 
 -- pin to a tagged release so blink.cmp downloads a prebuilt fuzzy-matcher
 -- binary instead of needing a local `cargo build` (which `main` always does);

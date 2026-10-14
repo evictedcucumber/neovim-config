@@ -4,7 +4,7 @@
 ---
 --- A completion engine built from scratch for (La)TeX.
 ---
---- Building is done by plugin/filetype/tex.lua (plain `latexmk` from the
+--- Building is done by lua/me/latex.lua (plain `latexmk` from the
 --- project root, so the project's `.latexmkrc` decides everything) rather than
 --- texlab's own build command; texlab still reads the resulting logs from the
 --- aux directory it gets from `latexmk -dir-report-only`.

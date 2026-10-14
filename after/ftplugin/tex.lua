@@ -42,3 +42,5 @@ vim.b.minisurround_config = {
         },
     },
 }
+
+require('me.latex').attach(vim.api.nvim_get_current_buf())

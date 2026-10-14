@@ -1,9 +1,9 @@
-local pack = require('pack')
+local pack = require('me.pack')
 
 if not pack.add('mrcjkb', 'rustaceanvim', { requireable = false }) then
     return
 end
--- blink.cmp is added (with its version pin) by plugin/blink.lua
+-- blink.cmp is added (with its version pin) by me.plugins.blink
 local has_blink, blink = pcall(require, 'blink.cmp')
 
 -- RUST

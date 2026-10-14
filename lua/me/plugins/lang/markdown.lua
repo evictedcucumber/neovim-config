@@ -1,4 +1,4 @@
-local pack = require('pack')
+local pack = require('me.pack')
 
 if not pack.add('MeanderingProgrammer', 'render-markdown.nvim') then
     return
@@ -33,5 +33,3 @@ if vault_stat and vault_stat.type == 'directory' then
         })
     end
 end
-
-vim.filetype.add({ extension = { base = 'yaml', canvas = 'json' } })

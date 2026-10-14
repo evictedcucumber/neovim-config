@@ -7,16 +7,26 @@ first start and pinned in `nvim-pack-lock.json`; update with
 
 ## Layout
 
-| Path                     | Purpose                                                       |
-| ------------------------ | ------------------------------------------------------------- |
-| `init.lua`               | Loads the core modules in `lua/me/`                           |
-| `lua/me/`                | Options, keymaps, autocmds, statusline, LSP setup             |
-| `lua/pack/`              | Small wrapper around `vim.pack.add`                           |
-| `plugin/`                | One file per plugin (auto-sourced at startup)                 |
-| `plugin/filetype/`       | Filetype-specific plugins (markdown/obsidian, rust, hledger)  |
-| `lsp/`                   | Language server configs, copied from nvim-lspconfig           |
-| `after/ftdetect/`        | Extra filetype detection                                      |
-| `after/ftplugin/`        | Filetype-local settings                                       |
+| Path                      | Purpose                                                       |
+| ------------------------- | ------------------------------------------------------------- |
+| `init.lua`                | Loads the modules below, in order                             |
+| `lua/me/core/`            | Globals, options, keymaps, autocmds                           |
+| `lua/me/pack.lua`         | Small wrapper around `vim.pack.add`                           |
+| `lua/me/plugins/`         | One file per plugin, loaded by `plugins/init.lua`             |
+| `lua/me/plugins/lang/`    | Language-specific plugins (markdown/obsidian, rust, ledger)   |
+| `lua/me/ui/`              | Statusline and the shared dracula palette helper              |
+| `lua/me/lsp/`             | Diagnostics, LspAttach keymaps, progress, server list         |
+| `lua/me/latex.lua`        | latexmk build/view/clean tool (attached from `after/ftplugin/`) |
+| `lsp/`                    | Language server configs, copied from nvim-lspconfig           |
+| `after/ftdetect/`         | Extra filetype detection                                      |
+| `after/ftplugin/`         | Filetype-local settings and buffer-local maps                 |
+
+## Load order
+
+There is no `plugin/` directory: `init.lua` requires everything explicitly.
+`lua/me/plugins/init.lua` lists the plugins in dependency order (colourscheme
+first, snacks before conform's toggles, blink before rustaceanvim), so reorder
+there rather than relying on file-name sorting. LSP setup loads last.
 
 ## External tools
 

@@ -1,4 +1,20 @@
-local pack = require('pack')
+local pack = require('me.pack')
+
+-- rebuild parsers after nvim-treesitter updates; registered before pack.add so
+-- it is in place whenever vim.pack touches the plugin
+vim.api.nvim_create_autocmd('PackChanged', {
+    group = vim.api.nvim_create_augroup('PackChangedHook', { clear = true }),
+    callback = function(ev)
+        local name, kind = ev.data.spec.name, ev.data.kind
+
+        if name == 'nvim-treesitter' and kind == 'update' then
+            if not ev.data.active then
+                vim.cmd.packadd('nvim-treesitter')
+            end
+            require('nvim-treesitter').update():wait()
+        end
+    end,
+})
 
 if not pack.add('nvim-treesitter', 'nvim-treesitter', { version = 'main' }) then
     return
