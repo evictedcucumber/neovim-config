@@ -61,17 +61,9 @@
 
 ---@type vim.lsp.Config
 return {
-    cmd = function(dispatchers, config)
-        local cmd = 'yaml-language-server'
-        if (config or {}).root_dir then
-            local local_cmd =
-                vim.fs.joinpath(config.root_dir, 'node_modules/.bin', cmd)
-            if vim.fn.executable(local_cmd) == 1 then
-                cmd = local_cmd
-            end
-        end
-        return vim.lsp.rpc.start({ cmd, '--stdio' }, dispatchers)
-    end,
+    -- not upstream's project-local `node_modules/.bin/yaml-language-server`:
+    -- opening a YAML file in an untrusted repo would execute code from it
+    cmd = { 'yaml-language-server', '--stdio' },
     filetypes = { 'yaml' },
     root_markers = { '.git' },
     ---@type lspconfig.settings.yamlls

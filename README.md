@@ -25,7 +25,7 @@ first start and pinned in `nvim-pack-lock.json`; update with
 
 There is no `plugin/` directory: `init.lua` requires everything explicitly.
 `lua/me/plugins/init.lua` lists the plugins in dependency order (colourscheme
-first, snacks before conform's toggles, blink before rustaceanvim), so reorder
+first, snacks before conform's toggles, blink and nvim-dap before rustaceanvim), so reorder
 there rather than relying on file-name sorting. LSP setup loads last.
 
 ## External tools
@@ -36,8 +36,9 @@ skipped (see `:checkhealth vim.lsp` / `:LspLog`).
 - LSP: `lua-language-server`, `bash-language-server`, `pyright`,
   `yaml-language-server`, `ansible-language-server`, `nixd`, `taplo`,
   `marksman`, `hyprls`, `autotools-language-server`,
-  `powershell-editor-services`, `rust-analyzer`
-- Formatters: `stylua`, `ruff`, `prettierd`, `yamlfix`, `rustfmt`, `bake`,
+  `powershell-editor-services`, `rust-analyzer`, `texlab`
+- Debugging: `codelldb` (from vscode-lldb, for rustaceanvim via nvim-dap)
+- Formatters: `stylua`, `ruff`, `prettierd`, `yamlfix`, `rustfmt`, `mbake`,
   `alejandra`
 - Other: `rg`, `fd`, `tree-sitter` CLI (for parser builds)
 

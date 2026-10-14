@@ -1,9 +1,9 @@
 vim.filetype.add({
     pattern = {
-        ['.*/playbooks/.*%.yml'] = 'yaml.ansible',
-        ['.*/inventory/.*%.yml'] = 'yaml.ansible',
-        ['.*/group_vars/.*%.yml'] = 'yaml.ansible',
-        ['.*/host_vars/.*%.yml'] = 'yaml.ansible',
-        ['.*/roles/.*%.yml'] = 'yaml.ansible',
+        ['.*/playbooks/.*%.ya?ml'] = 'yaml.ansible',
+        ['.*/inventory/.*%.ya?ml'] = 'yaml.ansible',
+        ['.*/group_vars/.*%.ya?ml'] = 'yaml.ansible',
+        ['.*/host_vars/.*%.ya?ml'] = 'yaml.ansible',
+        ['.*/roles/.*%.ya?ml'] = 'yaml.ansible',
     },
 })

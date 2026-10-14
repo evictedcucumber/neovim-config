@@ -1,8 +1,3 @@
--- don't use a project-local `node_modules/.bin/yaml-language-server` (as the
--- upstream lsp/yamlls.lua does): opening a YAML file in an untrusted repo
--- would execute code from it
-vim.lsp.config('yamlls', { cmd = { 'yaml-language-server', '--stdio' } })
-
 -- servers whose binary isn't on $PATH are skipped (logged to `:LspLog`, not
 -- shown), so they can all be enabled unconditionally
 local servers = {
