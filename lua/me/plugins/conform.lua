@@ -17,6 +17,7 @@ require('conform').setup({
         json = { 'prettierd' },
         jsonc = { 'prettierd' },
         rust = { 'rustfmt' },
+        ledger = { 'hledger-fmt' },
         tex = { 'treefmt', 'tex-fmt', stop_after_first = true },
         plaintex = { 'treefmt', 'tex-fmt', stop_after_first = true },
         nix = { lsp_format = 'first' },
@@ -39,6 +40,17 @@ require('conform').setup({
                 'flake.nix',
             }),
             require_cwd = true,
+        },
+        -- aligns amounts and trailing comments, directives included; hledger
+        -- only, so skip ledger-cli files (vim-ledger sets ledger_is_hledger)
+        ['hledger-fmt'] = {
+            command = 'hledger-fmt',
+            -- exits 2 whenever it changes something
+            args = { '--no-diff', '--exit-zero-on-changes', '-' },
+            stdin = true,
+            condition = function(_, ctx)
+                return vim.b[ctx.buf].ledger_is_hledger == 1
+            end,
         },
     },
     -- disable with `vim.g.disable_autoformat` (all buffers) or

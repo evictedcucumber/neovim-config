@@ -40,7 +40,7 @@ skipped (see `:checkhealth vim.lsp` / `:LspLog`).
   `powershell-editor-services`, `rust-analyzer`, `texlab`
 - Debugging: `codelldb` (from vscode-lldb, for rustaceanvim via nvim-dap)
 - Formatters: `stylua`, `ruff`, `prettierd`, `yamlfix`, `rustfmt`, `mbake`,
-  `alejandra`
+  `alejandra`, `hledger-fmt` (hledger journals; e.g. from a ledger's dev shell)
 - Other: `rg`, `fd`, `tree-sitter` CLI (for parser builds)
 
 ## Keymaps
