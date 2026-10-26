@@ -4,6 +4,7 @@ local servers = {
     'ansiblels',
     'autotools_ls',
     'bashls',
+    'hledger_lsp',
     'hyprls',
     'lua_ls',
     'marksman',

@@ -37,7 +37,8 @@ skipped (see `:checkhealth vim.lsp` / `:LspLog`).
 - LSP: `lua-language-server`, `bash-language-server`, `pyright`,
   `yaml-language-server`, `ansible-language-server`, `nixd`, `taplo`,
   `marksman`, `hyprls`, `autotools-language-server`,
-  `powershell-editor-services`, `rust-analyzer`, `texlab`
+  `powershell-editor-services`, `rust-analyzer`, `texlab`,
+  `hledger-lsp` (hledger journals; e.g. from a ledger's dev shell)
 - Debugging: `codelldb` (from vscode-lldb, for rustaceanvim via nvim-dap)
 - Formatters: `stylua`, `ruff`, `prettierd`, `yamlfix`, `rustfmt`, `mbake`,
   `alejandra`, `hledger-fmt` (hledger journals; e.g. from a ledger's dev shell)
