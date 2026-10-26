@@ -50,10 +50,6 @@
       "rev": "8decd73460d26ef0a0befb745d022dd1fc2c38b8",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter-context"
     },
-    "vim-ledger": {
-      "rev": "4f2d93dd914f625e2d3db47d97bd9f428fedd68f",
-      "src": "https://github.com/ledger/vim-ledger"
-    },
     "which-key.nvim": {
       "rev": "3aab2147e74890957785941f0c1ad87d0a44c15a",
       "src": "https://github.com/folke/which-key.nvim"

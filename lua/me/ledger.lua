@@ -142,7 +142,7 @@ local function check(bufnr, root)
     ---@type table<string, string[]>
     local jobs = {
         hledger = {
-            vim.b[bufnr].ledger_bin,
+            'hledger',
             '-f',
             vim.fs.joinpath(root, 'main.journal'),
             'check',
@@ -190,7 +190,7 @@ end
 ---@param bufnr integer
 ---@param root string directory holding the ledger's main.journal
 M.attach = function(bufnr, root)
-    if vim.b[bufnr].ledger_is_hledger ~= 1 then
+    if vim.fn.executable('hledger') ~= 1 then
         return
     end
     local group = vim.api.nvim_create_augroup(

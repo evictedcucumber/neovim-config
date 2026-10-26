@@ -13,7 +13,7 @@ first start and pinned in `nvim-pack-lock.json`; update with
 | `lua/me/core/`            | Globals, options, keymaps, autocmds                           |
 | `lua/me/pack.lua`         | Small wrapper around `vim.pack.add`                           |
 | `lua/me/plugins/`         | One file per plugin, loaded by `plugins/init.lua`             |
-| `lua/me/plugins/lang/`    | Language-specific plugins (markdown/obsidian, rust, ledger)   |
+| `lua/me/plugins/lang/`    | Language-specific plugins (markdown/obsidian, rust)           |
 | `lua/me/ui/`              | Statusline and the shared dracula palette helper              |
 | `lua/me/lsp/`             | Diagnostics, LspAttach keymaps, progress, server list         |
 | `lua/me/latex.lua`        | latexmk build/view/clean tool (attached from `after/ftplugin/`) |

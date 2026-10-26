@@ -42,14 +42,14 @@ require('conform').setup({
             require_cwd = true,
         },
         -- aligns amounts and trailing comments, directives included; hledger
-        -- only, so skip ledger-cli files (vim-ledger sets ledger_is_hledger)
+        -- only, so limit it to ledgers with a main.journal (hledger journals)
         ['hledger-fmt'] = {
             command = 'hledger-fmt',
             -- exits 2 whenever it changes something
             args = { '--no-diff', '--exit-zero-on-changes', '-' },
             stdin = true,
             condition = function(_, ctx)
-                return vim.b[ctx.buf].ledger_is_hledger == 1
+                return vim.fs.root(ctx.buf, 'main.journal') ~= nil
             end,
         },
     },
