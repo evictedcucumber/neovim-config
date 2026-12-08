@@ -73,7 +73,6 @@ vim.keymap.set('n', '<leader>gl', function()
     require('snacks').picker.git_log()
 end, { desc = '[G]it [L]og' })
 
--- toggles
 local toggle = require('snacks').toggle
 toggle.inlay_hints():map('<leader>uh')
 toggle.diagnostics():map('<leader>ud')

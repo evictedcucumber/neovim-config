@@ -198,6 +198,9 @@ local M = {}
 --- Set the buffer-local latexmk maps (and which-key group) on `bufnr`.
 ---@param bufnr integer
 function M.attach(bufnr)
+    ---@param lhs string
+    ---@param fn fun(bufnr: integer)
+    ---@param desc string
     local function map(lhs, fn, desc)
         vim.keymap.set('n', lhs, function()
             fn(bufnr)

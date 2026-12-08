@@ -6,7 +6,6 @@ end
 -- blink.cmp is added (with its version pin) by me.plugins.blink
 local has_blink, blink = pcall(require, 'blink.cmp')
 
--- RUST
 vim.g.rustaceanvim = {
     tools = {
         ---@type vim.lsp.util.open_floating_preview.Opts
@@ -72,4 +71,3 @@ vim.g.rustaceanvim = {
         standalone = false,
     },
 }
--- /RUST

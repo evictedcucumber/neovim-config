@@ -26,10 +26,9 @@ require('conform').setup({
         ['_'] = { 'trim_whitespace' },
     },
     formatters = {
-        -- format exactly as `nix fmt` does: a project's treefmt (e.g. the
-        -- treefmt-with-config from a direnv dev shell) carries its own
-        -- formatter list and settings, which bare tex-fmt wouldn't see;
-        -- stats go to stderr, `--quiet` silences them anyway
+        -- run as `nix fmt` does: a project's treefmt (e.g. from a direnv dev
+        -- shell) carries its own formatter list and settings, which bare
+        -- tex-fmt wouldn't see
         treefmt = {
             command = 'treefmt',
             args = { '--quiet', '--stdin', '$FILENAME' },
@@ -66,7 +65,6 @@ vim.keymap.set('n', '<leader>fm', function()
     require('conform').format(conform_format_opts)
 end, { desc = '[F]or[m]at Buffer' })
 
--- toggles for the format-on-save switches above
 local has_snacks, snacks = pcall(require, 'snacks')
 if has_snacks then
     local toggle = snacks.toggle
