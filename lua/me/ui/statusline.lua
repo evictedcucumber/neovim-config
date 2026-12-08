@@ -16,11 +16,8 @@ local mode_map = {
     t = { 'TERMINAL', 'red' },
 }
 
--- dracula may not be loaded yet (e.g. a redraw triggered by vim.pack's own
--- install notifications can happen before `me.plugins.colourscheme` has run)
--- so this must tolerate being called early and retry on a later render()
--- instead of throwing, which would otherwise reset 'statusline' to its
--- default for the rest of the session.
+-- dracula may not be loaded yet (redraws during vim.pack installs); return
+-- false and retry on the next render()
 local function init()
     if palette then
         return true

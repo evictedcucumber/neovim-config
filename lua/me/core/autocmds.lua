@@ -1,4 +1,3 @@
--- restore last cursor position when reopening a file
 vim.api.nvim_create_autocmd('BufReadPost', {
     group = vim.api.nvim_create_augroup('LastCursorGroup', { clear = true }),
     callback = function(ev)
@@ -14,7 +13,6 @@ vim.api.nvim_create_autocmd('BufReadPost', {
     end,
 })
 
--- highlight the yanked text for 200ms
 local highlight_yank_group =
     vim.api.nvim_create_augroup('HighlightYank', { clear = true })
 vim.api.nvim_create_autocmd('TextYankPost', {

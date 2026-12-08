@@ -1,4 +1,4 @@
--- matches tex-fmt.toml in ~/repos/cv (2-space indent); tex-fmt also wraps at
+-- 2-space indent to match the tex-fmt config used for my CV; tex-fmt wraps at
 -- 80, which the global colorcolumn already marks
 vim.bo.tabstop = 2
 vim.bo.shiftwidth = 2

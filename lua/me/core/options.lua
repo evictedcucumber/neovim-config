@@ -1,69 +1,69 @@
 -- line numbers
-vim.o.number = true -- line numbers
-vim.o.relativenumber = true -- relative line numbers
+vim.o.number = true
+vim.o.relativenumber = true
 
 -- cursor
-vim.o.cursorline = true -- highlight current line
-vim.o.scrolloff = 10 -- always keep this many lines above and below the cursor
-vim.o.sidescrolloff = 10 -- always keep this many columns left and right of the cursor
-vim.o.wrap = false -- disable line wrap
+vim.o.cursorline = true
+vim.o.scrolloff = 10
+vim.o.sidescrolloff = 10
+vim.o.wrap = false
 
 -- visuals
-vim.o.termguicolors = true -- enable 24-bit colors
-vim.o.signcolumn = 'yes' -- always display sign column
-vim.o.colorcolumn = '80' -- set colour column to 80 columns
-vim.o.showmode = false -- do not show current mode in cmdline
-vim.o.laststatus = 3 -- single global statusline
-vim.o.winborder = 'rounded' -- default border for floating windows
-vim.o.pumheight = 10 -- popup menu height
-vim.o.redrawtime = 10000 -- time for syntax highlighting redraw
-vim.o.maxmempattern = 20000 -- max memory for pattern matching
-vim.o.synmaxcol = 300 -- max syntax highlighting column limit
-vim.o.list = true -- show tabs, trailing and newline characters
-vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' } -- the characters to represent the tab, space, and newline
+vim.o.termguicolors = true
+vim.o.signcolumn = 'yes'
+vim.o.colorcolumn = '80'
+vim.o.showmode = false
+vim.o.laststatus = 3
+vim.o.winborder = 'rounded'
+vim.o.pumheight = 10
+vim.o.redrawtime = 10000
+vim.o.maxmempattern = 20000
+vim.o.synmaxcol = 300
+vim.o.list = true
+vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
 
 -- file handling
-vim.o.writebackup = false -- disable backup before overwrite
+vim.o.writebackup = false
 vim.o.swapfile = true -- keep swapfiles (in stdpath('state')/swap) for crash recovery
-vim.o.undofile = true -- enable undofile
-vim.o.updatetime = 300 -- time to trigger "CursorHold"
-vim.o.timeoutlen = 500 -- time to wait for mapped sequence
+vim.o.undofile = true
+vim.o.updatetime = 300
+vim.o.timeoutlen = 500
 
 -- diffing
-vim.opt.diffopt:append('vertical') -- vertical diff splits
-vim.opt.diffopt:append('algorithm:patience') -- better diff algorithm
-vim.opt.diffopt:append('linematch:60') -- better syntax highlighting
+vim.opt.diffopt:append('vertical')
+vim.opt.diffopt:append('algorithm:patience')
+vim.opt.diffopt:append('linematch:60')
 
 -- completion
-vim.o.completeopt = 'menuone,noinsert,noselect' -- completion options
+vim.o.completeopt = 'menuone,noinsert,noselect'
 
 -- tabs
-vim.o.tabstop = 4 -- width of tab character
-vim.o.shiftwidth = 4 -- width of single level of indentation
-vim.o.softtabstop = 4 -- width of soft tabs
-vim.o.expandtab = true -- convert tab characters to equivalent spaces
+vim.o.tabstop = 4
+vim.o.shiftwidth = 4
+vim.o.softtabstop = 4
+vim.o.expandtab = true
 
 -- indentation
 vim.o.smartindent = true -- smart auto indenting (overridden by treesitter indentexpr)
-vim.o.breakindent = false -- disable same indent line breaking
+vim.o.breakindent = false
 
 -- grep
 vim.o.grepprg = 'rg --vimgrep' -- ripgrep, respecting .gitignore (nvim's default adds `-uu`)
 
 -- search
-vim.o.ignorecase = true -- ignore case when searching
+vim.o.ignorecase = true
 vim.o.smartcase = true -- match exact case if starts with capital letter
-vim.o.hlsearch = false -- do not highlight search results
-vim.o.inccommand = 'split' -- show substitution inside split
+vim.o.hlsearch = false
+vim.o.inccommand = 'split'
 
 -- behaviour
-vim.o.mouse = '' -- disable mouse
-vim.o.wildmode = 'longest:full,full' -- completion mode for cmdline
-vim.o.wildignorecase = true -- case-insensitive completion for cmdline
-vim.o.splitbelow = true -- horizontal splits go below
-vim.o.splitright = true -- vertical splits go right
+vim.o.mouse = ''
+vim.o.wildmode = 'longest:full,full'
+vim.o.wildignorecase = true
+vim.o.splitbelow = true
+vim.o.splitright = true
 vim.o.confirm = true -- shows confirm dialog on certain action failures
 
 -- folding
-vim.o.foldmethod = 'expr' -- use expression for folding
+vim.o.foldmethod = 'expr'
 vim.o.foldlevel = 99 -- open all folds on startup
