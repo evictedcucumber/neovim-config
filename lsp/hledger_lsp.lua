@@ -1,8 +1,6 @@
 ---@brief
 ---
---- Language server for hledger journals: completion, hover, navigation and
---- diagnostics. Loads `main.journal` at the workspace root and follows its
---- includes. Formatting is left to conform (`hledger-fmt`).
+--- Formatting is left to conform (`hledger-fmt`).
 
 ---@type vim.lsp.Config
 return {

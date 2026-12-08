@@ -1,14 +1,9 @@
 ---@brief
 ---
 --- https://github.com/nix-community/nixd
----
---- Nix language server, based on nix libraries.
----
---- If you are using Nix with Flakes support, run `nix profile install github:nix-community/nixd` to install.
---- Check the repository README for more information.
 
--- option completion/hover for NixOS and home-manager (a NixOS module there)
--- from this host's configuration in ~/repos/nixos-config
+-- option completion/hover for NixOS and home-manager (a NixOS module in that
+-- flake) from ~/repos/nixos-config
 local flake = vim.fs.normalize('~/repos/nixos-config')
 local nixd = { formatting = { command = { 'alejandra' } } }
 if vim.uv.fs_stat(flake .. '/flake.nix') then

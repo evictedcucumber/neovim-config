@@ -1,13 +1,6 @@
 ---@brief
 ---
 --- https://github.com/bash-lsp/bash-language-server
----
---- `bash-language-server` can be installed via `npm`:
---- ```sh
---- npm i -g bash-language-server
---- ```
----
---- Language server for bash, written using tree sitter in typescript.
 
 ---@type vim.lsp.Config
 return {
@@ -15,13 +8,8 @@ return {
     ---@type lspconfig.settings.bashls
     settings = {
         bashIde = {
-            -- Glob pattern for finding and parsing shell script files in the workspace.
-            -- Used by the background analysis features across files.
-
-            -- Prevent recursive scanning which will cause issues when opening a file
-            -- directly in the home directory (e.g. ~/foo.sh).
-            --
-            -- Default upstream pattern is "**/*@(.sh|.inc|.bash|.command)".
+            -- non-recursive, so opening a file in ~ doesn't scan all of it
+            -- (upstream: `**/*@(.sh|.inc|.bash|.command)`); $GLOB_PATTERN overrides
             globPattern = vim.env.GLOB_PATTERN or '*@(.sh|.inc|.bash|.command)',
         },
     },

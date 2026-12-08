@@ -1,4 +1,4 @@
--- LSP progress via the notifier, replacing fidget.nvim
+-- LSP progress via the notifier
 vim.api.nvim_create_autocmd('LspProgress', {
     group = vim.api.nvim_create_augroup('me_lsp_progress', { clear = true }),
     callback = function(ev)

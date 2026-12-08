@@ -4,16 +4,7 @@
 ---
 --- `pyright`, a static type checker and language server for python
 ---
---- Pyright marks unreachable, unreferenced and deprecated code with hint
---- diagnostics. Nvim correctly reports them as regular diagnostics, but they
---- are usually too noisy (https://github.com/neovim/neovim/issues/30444), so
---- they are disabled by default. To re-enable:
----
---- ```lua
---- vim.lsp.config('pyright', {
----   settings = { pyright = { disableTaggedHints = false } },
---- })
---- ```
+--- Tagged hints (unreachable/unused/deprecated) are disabled as too noisy: https://github.com/neovim/neovim/issues/30444
 
 local function set_python_path(command)
     local path = command.args
@@ -77,7 +68,6 @@ return {
 
                 -- Using client.request() directly because "pyright.organizeimports" is private
                 -- (not advertised via capabilities), which client:exec_cmd() refuses to call.
-                -- https://github.com/neovim/neovim/blob/c333d64663d3b6e0dd9aa440e433d346af4a3d81/runtime/lua/vim/lsp/client.lua#L1024-L1030
                 client:request('workspace/executeCommand', params, nil, bufnr)
             end,
             {

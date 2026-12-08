@@ -15,9 +15,8 @@ local servers = {
     'yamlls',
 }
 
--- powershell_es builds its command from `bundle_path`, which the nix package
--- puts at $out/lib/powershell-editor-services (exe is
--- $out/bin/powershell-editor-services); only enable it when installed
+-- powershell_es needs `bundle_path`, which the nix package puts at
+-- $out/lib/powershell-editor-services; enable it only when installed
 local pwsh_es = vim.fn.exepath('powershell-editor-services')
 if pwsh_es ~= '' then
     vim.lsp.config('powershell_es', {

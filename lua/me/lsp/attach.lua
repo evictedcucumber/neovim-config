@@ -1,5 +1,5 @@
--- remove the default `gr*` LSP maps so the buffer-local `gr` (references)
--- below fires immediately; pcall in case a future release drops any of them
+-- remove the default `gr*` maps so the buffer-local `gr` fires immediately;
+-- pcall in case a release drops one
 for _, map in ipairs({
     { { 'n', 'x' }, 'gra' },
     { 'n', 'grn' },
