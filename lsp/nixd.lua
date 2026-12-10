@@ -25,6 +25,7 @@ end
 return {
     cmd = { 'nixd' },
     filetypes = { 'nix' },
-    root_markers = { 'flake.nix', '.git' },
+    -- evaluates the project's Nix code
+    root_dir = require('me.trust').lsp_root({ 'flake.nix', '.git' }),
     settings = { nixd = nixd },
 }

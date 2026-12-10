@@ -5,26 +5,7 @@
 ---@type vim.lsp.Config
 return {
     cmd = { 'ansible-language-server', '--stdio' },
-    settings = {
-        ansible = {
-            python = {
-                interpreterPath = 'python',
-            },
-            ansible = {
-                path = 'ansible',
-            },
-            executionEnvironment = {
-                enabled = false,
-            },
-            validation = {
-                enabled = true,
-                lint = {
-                    enabled = true,
-                    path = 'ansible-lint',
-                },
-            },
-        },
-    },
     filetypes = { 'yaml.ansible' },
-    root_markers = { 'ansible.cfg', '.ansible-lint' },
+    -- runs ansible and ansible-lint, which load project plugins and config
+    root_dir = require('me.trust').lsp_root({ 'ansible.cfg', '.ansible-lint' }),
 }
