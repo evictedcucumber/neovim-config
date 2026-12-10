@@ -1,23 +1,22 @@
 # My Neovim Configuration
 
-Requires Neovim 0.12+. Plugins install on first start and are pinned in
-`nvim-pack-lock.json`; update with `:lua vim.pack.update()`.
+Requires Neovim 0.12+. Leader is `<Space>`; press it to see every keymap via
+which-key.
 
-Leader is `<Space>`; press it to see every keymap via which-key.
+## Features
+
+- Plugins managed by `vim.pack` and pinned in `nvim-pack-lock.json`
+- Native `vim.lsp` server configs
+- Format on save via conform, for trusted projects
+- LaTeX (`latexmk`) and hledger integrations; project code runs only after a
+  `vim.secure` trust prompt
+
+## Install
+
+Clone into `~/.config/nvim` and start Neovim; the first start installs the
+plugins from `nvim-pack-lock.json`. Update them with `:lua vim.pack.update()`.
 
 ## External tools
 
-Language servers and formatters are expected on `$PATH`; anything missing is
-skipped (see `:checkhealth vim.lsp` / `:LspLog`).
-
-- LSP: `lua-language-server`, `bash-language-server`, `pyright`,
-  `yaml-language-server`, `ansible-language-server`, `nixd`, `taplo`,
-  `marksman`, `hyprls`, `autotools-language-server`,
-  `powershell-editor-services`, `rust-analyzer`, `texlab`,
-  `hledger-lsp` (hledger journals; e.g. from a ledger's dev shell)
-- Debugging: `codelldb` (from vscode-lldb, for rustaceanvim via nvim-dap)
-- Formatters: `stylua`, `ruff`, `prettierd`, `yamlfix`, `rustfmt`, `mbake`,
-  `alejandra`, `treefmt` or `tex-fmt` (LaTeX), `hledger-fmt` (hledger
-  journals; e.g. from a ledger's dev shell)
-- Other: `rg`, `fd`, `tree-sitter` CLI (for parser builds), `latexmk` (LaTeX
-  builds), `hledger` (journal checks)
+Language servers, formatters and other tools are optional and picked up from
+`$PATH`; `:checkhealth vim.lsp` shows which servers are missing.
