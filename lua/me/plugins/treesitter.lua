@@ -23,7 +23,7 @@ if
     not pack.add(
         'nvim-treesitter',
         'nvim-treesitter-context',
-        { name = 'treesitter-context' }
+        { module = 'treesitter-context' }
     )
 then
     return

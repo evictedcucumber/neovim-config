@@ -2,7 +2,7 @@ local pack = require('me.pack')
 
 -- rustaceanvim configures the codelldb adapter itself (codelldb is on $PATH
 -- via vscode-lldb), so this only needs the plugin and some maps
-if not pack.add('mfussenegger', 'nvim-dap', { name = 'dap' }) then
+if not pack.add('mfussenegger', 'nvim-dap', { module = 'dap' }) then
     return
 end
 

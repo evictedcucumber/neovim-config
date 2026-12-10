@@ -3,6 +3,7 @@ local M = {}
 ---@class AddOpts
 ---@field version? string|vim.VersionRange
 ---@field name? string
+---@field module? string require name; defaults to the plugin name without `.nvim`
 ---@field requireable? boolean
 
 ---@param author string
@@ -40,7 +41,7 @@ M.add = function(author, plugin, opts)
 
     if is_requireable then
         ---@type string
-        local to_require = opts_safe.name or plugin:gsub('%.nvim$', '')
+        local to_require = opts_safe.module or plugin:gsub('%.nvim$', '')
 
         local required, require_err = pcall(require, to_require)
         if not required then
