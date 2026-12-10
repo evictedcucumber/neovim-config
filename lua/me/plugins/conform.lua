@@ -48,20 +48,32 @@ require('conform').setup({
             args = { '--no-diff', '--exit-zero-on-changes', '-' },
             stdin = true,
             condition = function(_, ctx)
-                return vim.fs.root(ctx.buf, 'main.journal') ~= nil
+                return require('me.ledger').root(ctx.buf) ~= nil
             end,
         },
     },
     -- disable with `vim.g.disable_autoformat` (all buffers) or
     -- `vim.b.disable_autoformat` (one buffer), e.g. via `<leader>uf`/`<leader>uF`
+    -- (`<leader>fm` ignores both); untrusted projects aren't formatted
     format_on_save = function(bufnr)
-        if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
+        if
+            vim.g.disable_autoformat
+            or vim.b[bufnr].disable_autoformat
+            or not require('me.trust').buf(bufnr)
+        then
             return
         end
         return conform_format_opts
     end,
 })
 vim.keymap.set('n', '<leader>fm', function()
+    if not require('me.trust').buf(0) then
+        vim.notify(
+            'not formatting: project not trusted (see :trust)',
+            vim.log.levels.WARN
+        )
+        return
+    end
     require('conform').format(conform_format_opts)
 end, { desc = '[F]or[m]at Buffer' })
 
