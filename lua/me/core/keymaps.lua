@@ -7,7 +7,10 @@ vim.keymap.set('n', '<C-u>', '<C-u>zz', { desc = 'Scroll [U]p Half-Page' })
 vim.keymap.set('x', '<', '<gv', { desc = 'Indent Left' })
 vim.keymap.set('x', '>', '>gv', { desc = 'Indent Right' })
 
-vim.keymap.set('n', 'J', 'mzJ`z', { desc = '[J]oin Line Below' })
+vim.keymap.set('n', 'J', function()
+    local count = vim.v.count > 0 and vim.v.count or ''
+    return 'mz' .. count .. 'J`z'
+end, { expr = true, desc = '[J]oin Line Below' })
 
 -- clipboard; `x` rather than `v` so these don't fire in select mode (snippet
 -- placeholders), where typing `<leader>` (space) should insert text

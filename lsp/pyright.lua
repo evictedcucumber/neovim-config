@@ -16,13 +16,13 @@ local function set_python_path(command)
         if client.settings then
             client.settings.python = vim.tbl_deep_extend(
                 'force',
-                client.settings.python --[[@as table]],
+                client.settings.python or {},
                 { pythonPath = path }
             )
         else
             client.config.settings = vim.tbl_deep_extend(
                 'force',
-                client.config.settings,
+                client.config.settings or {},
                 { python = { pythonPath = path } }
             )
         end
@@ -34,7 +34,8 @@ end
 return {
     cmd = { 'pyright-langserver', '--stdio' },
     filetypes = { 'python' },
-    root_markers = {
+    -- runs the project's python to find search paths
+    root_dir = require('me.trust').lsp_root({
         'pyrightconfig.json',
         'pyproject.toml',
         'setup.py',
@@ -42,7 +43,7 @@ return {
         'requirements.txt',
         'Pipfile',
         '.git',
-    },
+    }),
     ---@type lspconfig.settings.pyright
     settings = {
         pyright = {

@@ -6,5 +6,10 @@
 return {
     cmd = { 'taplo', 'lsp', 'stdio' },
     filetypes = { 'toml' },
-    root_markers = { '.taplo.toml', 'taplo.toml', '.git' },
+    -- fetches schema URLs named in the file
+    root_dir = require('me.trust').lsp_root({
+        '.taplo.toml',
+        'taplo.toml',
+        '.git',
+    }),
 }

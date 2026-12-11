@@ -9,7 +9,6 @@ vim.o.sidescrolloff = 10
 vim.o.wrap = false
 
 -- visuals
-vim.o.termguicolors = true
 vim.o.signcolumn = 'yes'
 vim.o.colorcolumn = '80'
 vim.o.showmode = false
@@ -23,8 +22,7 @@ vim.o.list = true
 vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
 
 -- file handling
-vim.o.writebackup = false
-vim.o.swapfile = true -- keep swapfiles (in stdpath('state')/swap) for crash recovery
+vim.o.modeline = false
 vim.o.undofile = true
 vim.o.updatetime = 300
 vim.o.timeoutlen = 500
@@ -45,7 +43,6 @@ vim.o.expandtab = true
 
 -- indentation
 vim.o.smartindent = true -- smart auto indenting (overridden by treesitter indentexpr)
-vim.o.breakindent = false
 
 -- grep
 vim.o.grepprg = 'rg --vimgrep' -- ripgrep, respecting .gitignore (nvim's default adds `-uu`)

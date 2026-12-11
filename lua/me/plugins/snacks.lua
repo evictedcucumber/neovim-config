@@ -27,8 +27,13 @@ require('snacks').setup({
     indent = { animate = { enabled = false } },
     quickfile = { enabled = true },
     input = { enabled = true },
-    -- render-markdown handles LaTeX math; snacks rendering it too conflicts
-    image = { enabled = true, math = { enabled = false } },
+    -- doc rendering would fetch remote images named in markdown; render-markdown
+    -- handles LaTeX math
+    image = {
+        enabled = true,
+        doc = { enabled = false },
+        math = { enabled = false },
+    },
     notifier = { enabled = true },
 })
 

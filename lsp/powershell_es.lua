@@ -14,12 +14,24 @@ return {
 
         local command_fmt =
             [[& '%s/PowerShellEditorServices/Start-EditorServices.ps1' -BundledModulesPath '%s' -LogPath '%s/powershell_es.log' -SessionDetailsPath '%s/powershell_es.session.json' -FeatureFlags @() -AdditionalModules @() -HostName nvim -HostProfileId 0 -HostVersion 1.0.0 -Stdio -LogLevel Normal]]
-        local command =
-            command_fmt:format(bundle_path, bundle_path, temp_path, temp_path)
+        -- single-quoted PowerShell strings escape ' as ''
+        local function q(path)
+            return (path:gsub("'", "''"))
+        end
+        local command = command_fmt:format(
+            q(bundle_path),
+            q(bundle_path),
+            q(temp_path),
+            q(temp_path)
+        )
         local cmd = { shell, '-NoLogo', '-NoProfile', '-Command', command }
 
         return vim.lsp.rpc.start(cmd, dispatchers)
     end,
     filetypes = { 'ps1' },
-    root_markers = { 'PSScriptAnalyzerSettings.psd1', '.git' },
+    -- loads custom rule modules named in the project's PSScriptAnalyzerSettings
+    root_dir = require('me.trust').lsp_root({
+        'PSScriptAnalyzerSettings.psd1',
+        '.git',
+    }),
 }

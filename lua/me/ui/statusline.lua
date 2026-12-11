@@ -1,6 +1,6 @@
 local M = {}
 
-local palette, bg_base
+local palette
 
 -- mode -> { label, dracula palette key }
 local mode_map = {
@@ -29,14 +29,10 @@ local function init()
     end
     palette = p
 
-    local transparency = vim.g.dracula_colorterm == 0
-    bg_base = transparency and 'NONE' or palette.bgdark
-
-    vim.api.nvim_set_hl(0, 'MeStatusC', { bg = bg_base, fg = palette.fg })
     vim.api.nvim_set_hl(
         0,
-        'MeStatusInactive',
-        { bg = bg_base, fg = palette.comment }
+        'MeStatusC',
+        { bg = palette.bgdark, fg = palette.fg }
     )
 
     -- one A/B group pair per mode colour, defined up front so render() only
@@ -100,7 +96,8 @@ local function resolve_git_dir(start_dir)
         return dot_git
     end
     -- worktrees/submodules: `.git` is a file containing "gitdir: <path>"
-    local first_line = vim.fn.readfile(dot_git, '', 1)[1]
+    local ok, lines = pcall(vim.fn.readfile, dot_git, '', 1)
+    local first_line = ok and lines[1]
     local gitdir = first_line and first_line:match('^gitdir:%s*(.+)$')
     if not gitdir then
         return nil
@@ -116,7 +113,9 @@ local function read_branch(dir)
     if not git_dir then
         return nil
     end
-    local head = vim.fn.readfile(vim.fs.joinpath(git_dir, 'HEAD'), '', 1)[1]
+    local ok, lines =
+        pcall(vim.fn.readfile, vim.fs.joinpath(git_dir, 'HEAD'), '', 1)
+    local head = ok and lines[1]
     if not head then
         return nil
     end
@@ -127,16 +126,17 @@ local function refresh_branch()
     branch_cache[vim.fn.getcwd()] = read_branch(vim.fn.getcwd()) or false
 end
 
-vim.api.nvim_create_autocmd(
-    { 'VimEnter', 'DirChanged', 'FocusGained', 'BufWritePost' },
-    {
-        group = vim.api.nvim_create_augroup(
-            'MeStatuslineBranch',
-            { clear = true }
-        ),
-        callback = refresh_branch,
-    }
-)
+vim.api.nvim_create_autocmd({
+    'VimEnter',
+    'DirChanged',
+    'FocusGained',
+    'BufWritePost',
+    'TermClose',
+    'ShellCmdPost',
+}, {
+    group = vim.api.nvim_create_augroup('MeStatuslineBranch', { clear = true }),
+    callback = refresh_branch,
+})
 
 local function branch()
     local dir = vim.fn.getcwd()
@@ -144,7 +144,7 @@ local function branch()
         refresh_branch()
     end
     local b = branch_cache[dir]
-    return b and (' ' .. b .. ' ') or ' '
+    return b and (' ' .. b:gsub('%%', '%%%%') .. ' ') or ' '
 end
 
 local diagnostic_severities = {
@@ -154,11 +154,20 @@ local diagnostic_severities = {
     vim.diagnostic.severity.HINT,
 }
 
+-- sign icons configured in me.lsp.diagnostics, cached to keep render() cheap
+local icons = {}
+
+vim.api.nvim_create_autocmd('DiagnosticChanged', {
+    group = vim.api.nvim_create_augroup('MeStatuslineDiag', { clear = true }),
+    callback = function()
+        local signs = vim.diagnostic.config().signs
+        icons = type(signs) == 'table' and signs.text or {}
+        vim.cmd.redrawstatus()
+    end,
+})
+
 local function diagnostics(bufnr)
     local counts = vim.diagnostic.count(bufnr)
-    -- reuse the sign icons configured in me.lsp.diagnostics
-    local signs = vim.diagnostic.config().signs
-    local icons = type(signs) == 'table' and signs.text or {}
     local parts = {}
     for _, severity in ipairs(diagnostic_severities) do
         local count = counts[severity]
@@ -169,21 +178,9 @@ local function diagnostics(bufnr)
     return #parts > 0 and (' ' .. table.concat(parts, ' ') .. ' ') or ''
 end
 
-local plain = ' %f %m%=%y  %l:%c %p%% '
-
 function M.render()
-    local current_win = vim.api.nvim_get_current_win()
-    local target_win = tonumber(vim.g.statusline_winid) or current_win
-
-    if target_win ~= current_win then
-        -- %f/%m/%y/%l/%c/%p are resolved by Nvim against the owning window,
-        -- unlike the Lua-computed segments below (mode/branch/diagnostics),
-        -- which only ever see the *focused* window/buffer.
-        return init() and ('%#MeStatusInactive#' .. plain) or plain
-    end
-
     if not init() then
-        return plain
+        return ' %f %m%=%y  %l:%c %p%% '
     end
 
     local mode = mode_info()

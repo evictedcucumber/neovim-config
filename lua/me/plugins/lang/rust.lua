@@ -69,5 +69,8 @@ vim.g.rustaceanvim = {
             },
         }, true) or nil,
         standalone = false,
+        auto_attach = function(bufnr)
+            return require('me.trust').buf(bufnr)
+        end,
     },
 }

@@ -6,7 +6,8 @@
 return {
     cmd = { 'lua-language-server' },
     filetypes = { 'lua' },
-    root_markers = {
+    -- a project `.luarc.json` can load a Lua plugin
+    root_dir = require('me.trust').lsp_root({
         '.luarc.json',
         '.luarc.jsonc',
         '.luacheckrc',
@@ -15,7 +16,7 @@ return {
         'selene.toml',
         'selene.yml',
         '.git',
-    },
+    }),
     settings = {
         Lua = {
             runtime = { version = 'LuaJIT' },

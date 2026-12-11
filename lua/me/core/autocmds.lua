@@ -1,6 +1,9 @@
 vim.api.nvim_create_autocmd('BufReadPost', {
     group = vim.api.nvim_create_augroup('LastCursorGroup', { clear = true }),
     callback = function(ev)
+        if vim.api.nvim_win_get_buf(0) ~= ev.buf then
+            return
+        end
         local ft = vim.bo[ev.buf].filetype
         if ft == 'gitcommit' or ft == 'gitrebase' then
             return
@@ -13,16 +16,10 @@ vim.api.nvim_create_autocmd('BufReadPost', {
     end,
 })
 
-local highlight_yank_group =
-    vim.api.nvim_create_augroup('HighlightYank', { clear = true })
 vim.api.nvim_create_autocmd('TextYankPost', {
-    group = highlight_yank_group,
-    pattern = '*',
+    group = vim.api.nvim_create_augroup('HighlightYank', { clear = true }),
     callback = function()
-        vim.hl.on_yank({
-            higroup = 'IncSearch',
-            timeout = 200,
-        })
+        vim.hl.on_yank({ timeout = 200 })
     end,
 })
 
@@ -30,7 +27,6 @@ vim.api.nvim_create_autocmd('TextYankPost', {
 vim.api.nvim_create_autocmd('FileType', {
     group = vim.api.nvim_create_augroup('DashKeyword', { clear = true }),
     pattern = {
-        'bash',
         'clojure',
         'css',
         'fennel',
@@ -44,7 +40,6 @@ vim.api.nvim_create_autocmd('FileType', {
         'sh',
         'toml',
         'yaml',
-        'yaml.ansible',
         'zsh',
     },
     callback = function()
@@ -55,7 +50,7 @@ vim.api.nvim_create_autocmd('FileType', {
 -- don't persist undo history, swapfiles or registers (shada) for files that
 -- are likely to hold secrets: pass/gopass/sops temp files, encrypted files
 local secret_patterns = {
-    '/tmp/*',
+    '/tmp/pass*',
     '/dev/shm/*',
     '/run/user/*',
     '*.gpg',
@@ -63,7 +58,7 @@ local secret_patterns = {
     '*.age',
 }
 if vim.env.TMPDIR and not vim.startswith(vim.env.TMPDIR, '/tmp') then
-    table.insert(secret_patterns, vim.fs.joinpath(vim.env.TMPDIR, '*'))
+    table.insert(secret_patterns, vim.fs.joinpath(vim.env.TMPDIR, 'pass*'))
 end
 vim.api.nvim_create_autocmd({ 'BufReadPre', 'BufNewFile' }, {
     group = vim.api.nvim_create_augroup('SecretFiles', { clear = true }),
