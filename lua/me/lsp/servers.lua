@@ -2,6 +2,7 @@
 local servers = {
     lua_ls = { "stylua" },
     nixd = { "alejandra" },
+    tombi = {},
 }
 
 local function warn_missing(exe, what)

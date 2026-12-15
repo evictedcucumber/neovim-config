@@ -5,7 +5,7 @@ client and completion.
 
 - Two plugins: a Dracula colour scheme, and nvim-treesitter for parsers,
   highlighting, folds and indent.
-- Lua and Nix LSP with completion, inlay hints and diagnostics.
+- LSP with completion, inlay hints and diagnostics for Lua, Nix and TOML.
 - `<leader>f` formats the file with the LSP, or with `formatprg` when no LSP
   formats it, or else trims trailing whitespace and blank lines and converts
   line endings to the OS default (CRLF on Windows, LF elsewhere); `gq`
@@ -16,8 +16,10 @@ client and completion.
 ## Requirements
 
 - Neovim 0.12 or later, and `git`
-- `lua-language-server`, for Lua LSP, and `nixd` with `alejandra`, for Nix LSP
-  and formatting (each skipped when missing)
+- Language servers, each skipped when missing:
+  - `lua-language-server` for Lua
+  - `nixd` with `alejandra` for Nix
+  - `tombi` for TOML
 - The `tree-sitter` CLI and a C compiler, to install parsers
 - `rg` (ripgrep), for `:grep`
 - `stylua`, for formatting Lua
