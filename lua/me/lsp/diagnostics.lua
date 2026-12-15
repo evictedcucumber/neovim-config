@@ -10,21 +10,25 @@ vim.diagnostic.config({
             [vim.diagnostic.severity.HINT] = "󰌵 ",
         },
     },
-    virtual_text = { source = "if_many", spacing = 2 },
+    virtual_text = { source = "if_many", spacing = 2, current_line = false },
+    virtual_lines = { current_line = true },
+    jump = {
+        on_jump = function(_, bufnr)
+            vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor" })
+        end,
+    },
 })
 
 local augroup = vim.api.nvim_create_augroup("me_diagnostics", { clear = true })
 
-vim.api.nvim_create_autocmd("InsertEnter", {
+-- ModeChanged, unlike InsertLeave, also fires when <C-c> leaves insert mode.
+vim.api.nvim_create_autocmd("ModeChanged", {
     group = augroup,
     callback = function(ev)
-        vim.diagnostic.enable(false, { bufnr = ev.buf })
-    end,
-})
-
-vim.api.nvim_create_autocmd("InsertLeave", {
-    group = augroup,
-    callback = function(ev)
-        vim.diagnostic.enable(true, { bufnr = ev.buf })
+        local was_insert = vim.startswith(vim.v.event.old_mode, "i")
+        local is_insert = vim.startswith(vim.v.event.new_mode, "i")
+        if was_insert ~= is_insert then
+            vim.diagnostic.enable(not is_insert, { bufnr = ev.buf })
+        end
     end,
 })
