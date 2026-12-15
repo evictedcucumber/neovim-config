@@ -6,9 +6,15 @@ vim.api.nvim_create_autocmd("LspAttach", {
     group = lsp_augroup,
     callback = function(ev)
         local bufnr = ev.buf
-        local client_id = ev.data.client_id or 0
+        local client_id = ev.data.client_id
         local client = vim.lsp.get_client_by_id(client_id)
         if not client then
+            return
+        end
+        if vim.b[bufnr].large_file then
+            vim.schedule(function()
+                vim.lsp.buf_detach_client(bufnr, client.id)
+            end)
             return
         end
 
@@ -17,25 +23,23 @@ vim.api.nvim_create_autocmd("LspAttach", {
             return {
                 buffer = bufnr,
                 desc = desc,
-                nowait = true,
                 silent = true,
-                noremap = true,
             }
         end
 
         vim.keymap.set("n", "grd", function()
-            vim.diagnostic.open_float(nil, {
-                focusable = false,
-                scope = "cursor",
-                close_events = { "BufLeave", "CursorMoved", "InsertEnter" },
-            })
-        end, opts("Show [D]iagnostic in Float"))
-        vim.keymap.set("n", "grD", function()
             vim.diagnostic.setloclist()
         end, opts("Show all [D]iagnostics"))
 
         if client:supports_method("textDocument/inlayHint", bufnr) then
             vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
+            vim.keymap.set("n", "<leader>th", function()
+                local filter = { bufnr = bufnr }
+                vim.lsp.inlay_hint.enable(
+                    not vim.lsp.inlay_hint.is_enabled(filter),
+                    filter
+                )
+            end, opts("[T]oggle Inlay [H]ints"))
         end
 
         if
@@ -52,12 +56,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
                 group = highlight_augroup,
                 buffer = bufnr,
             })
-            vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
+            vim.api.nvim_create_autocmd("CursorHold", {
                 group = highlight_augroup,
                 buffer = bufnr,
                 callback = vim.lsp.buf.document_highlight,
             })
-            vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
+            vim.api.nvim_create_autocmd({ "CursorMoved", "InsertEnter" }, {
                 group = highlight_augroup,
                 buffer = bufnr,
                 callback = vim.lsp.buf.clear_references,
@@ -69,7 +73,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
                 true,
                 client.id,
                 bufnr,
-                { autotrigger = true }
+                { autotrigger = false }
             )
         end
     end,
