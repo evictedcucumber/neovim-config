@@ -3,7 +3,7 @@
 A small Neovim config built on Neovim's own plugin manager (`vim.pack`), LSP
 client and completion.
 
-- Three plugins: a Dracula colour scheme, and nvim-treesitter for parsers,
+- Two plugins: a Dracula colour scheme, and nvim-treesitter for parsers,
   highlighting, folds and indent.
 - Lua LSP with completion, inlay hints and diagnostics.
 - No undo, swap, backup or history for secret files (`/tmp`, `*.gpg`, `.env`,
