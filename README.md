@@ -1,2 +1,35 @@
 # My Neovim Configuration
 
+A small Neovim config built on Neovim's own plugin manager (`vim.pack`), LSP
+client and completion.
+
+- Three plugins: a Dracula colour scheme, and nvim-treesitter for parsers,
+  highlighting, folds and indent.
+- Lua LSP with completion, inlay hints and diagnostics.
+- No undo, swap, backup or history for secret files (`/tmp`, `*.gpg`, `.env`,
+  `~/.ssh`, and similar).
+
+## Requirements
+
+- Neovim 0.12 or later, and `git`
+- `lua-language-server`, for Lua LSP (skipped when missing)
+- The `tree-sitter` CLI and a C compiler, to install parsers
+- `rg` (ripgrep), for `:grep`
+- `stylua`, for formatting Lua with `gq`
+- A Nerd Font, for the diagnostic signs
+- A clipboard tool: `wl-clipboard` or `xclip` on Linux, and `win32yank.exe` or
+  the Windows `clip.exe` on WSL. Windows works without one.
+
+## Install
+
+```bash
+git clone https://github.com/evictedcucumber/neovim-config ~/.config/nvim
+nvim
+```
+
+The first start installs the plugins and the parser for each filetype you open.
+
+## Development
+
+`nix develop` gives a shell with `just` and `stylua`. `just --list` shows the
+recipes: `just fmt` formats the Lua files and `just check` checks them.
