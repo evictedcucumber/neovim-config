@@ -29,7 +29,9 @@ vim.opt.diffopt:append("vertical")
 vim.opt.diffopt:append("algorithm:patience")
 vim.opt.diffopt:append("linematch:60")
 
-vim.o.completeopt = "menuone,noinsert,noselect"
+vim.o.autocomplete = true
+vim.o.complete = "o,.,w"
+vim.o.completeopt = "menuone,noinsert,noselect,popup,fuzzy"
 
 vim.o.tabstop = 4
 vim.o.shiftwidth = 4
