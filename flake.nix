@@ -4,30 +4,31 @@
     nixpkgs.follows = "my-nixpkgs/nixpkgs";
   };
 
-  outputs =
-    { nixpkgs, my-nixpkgs, ... }:
-    let
-      pkgs = import nixpkgs {
-        system = "x86_64-linux";
-        overlays = [ my-nixpkgs.overlays.default ];
-      };
-    in
-    {
-      devShells.x86_64-linux.default = pkgs.mkShell {
-        packages = with pkgs; [
-          alejandra
-          bash-language-server
-          just
-          just-lsp
-          lua-language-server
-          nixd
-          rumdl
-          shellcheck
-          shfmt
-          stylua
-          tombi
-          vscode-langservers-extracted
-        ];
-      };
+  outputs = {
+    nixpkgs,
+    my-nixpkgs,
+    ...
+  }: let
+    pkgs = import nixpkgs {
+      system = "x86_64-linux";
+      overlays = [my-nixpkgs.overlays.default];
     };
+  in {
+    devShells.x86_64-linux.default = pkgs.mkShell {
+      packages = with pkgs; [
+        alejandra
+        bash-language-server
+        just
+        just-lsp
+        lua-language-server
+        nixd
+        rumdl
+        shellcheck
+        shfmt
+        stylua
+        tombi
+        vscode-langservers-extracted
+      ];
+    };
+  };
 }
