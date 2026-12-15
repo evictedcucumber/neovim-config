@@ -4,10 +4,6 @@
       "rev": "ce8161d9783e85506caf72ce2d1e19af1094eb65",
       "src": "https://github.com/evictedcucumber/dracula-neovim"
     },
-    "mini.icons": {
-      "rev": "5d58117d176c133f4cb5585ec8cb3450881c89a0",
-      "src": "https://github.com/echasnovski/mini.icons"
-    },
     "nvim-treesitter": {
       "rev": "194492ac65136f5ad94e1815624cc8c2c59851c1",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
