@@ -5,10 +5,20 @@ set positional-arguments
 default:
     @just --list
 
-# Format Lua files with stylua
+# Format all files
 fmt:
     stylua .
+    alejandra --quiet .
+    tombi format .
+    rumdl fmt .
+    shfmt --write .envrc
+    just --fmt --unstable
 
-# Check Lua formatting with stylua
+# Check formatting of all files
 check:
     stylua --check .
+    alejandra --quiet --check .
+    tombi format --check .
+    rumdl fmt --check .
+    shfmt --diff .envrc
+    just --fmt --check --unstable
