@@ -4,6 +4,7 @@ local servers = {
     just = { "just" },
     lua_ls = { "stylua" },
     nixd = { "alejandra" },
+    rumdl = {},
     tombi = {},
 }
 
