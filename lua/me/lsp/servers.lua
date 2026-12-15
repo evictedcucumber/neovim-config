@@ -1,3 +1,3 @@
-local servers = {}
+local servers = { "lua_ls" }
 
 vim.lsp.enable(servers)
