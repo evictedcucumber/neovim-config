@@ -7,12 +7,22 @@ default:
 
 # Format all files
 fmt:
-    stylua .
-    alejandra --quiet .
-    tombi format .
-    rumdl fmt .
-    shfmt --write .envrc
-    just --fmt --unstable
+    #!/usr/bin/env bash
+    set -euo pipefail
+    run() {
+        local out status=0
+        out=$("$@" 2>&1) || status=$?
+        if ((status)); then
+            printf '%s\n' "$out" >&2
+            return "$status"
+        fi
+    }
+    run stylua .
+    run alejandra --quiet .
+    run tombi format .
+    run rumdl fmt .
+    run shfmt --write .envrc
+    run just --fmt --unstable
 
 # Check formatting of all files
 check:
