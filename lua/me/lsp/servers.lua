@@ -1,5 +1,6 @@
 ---@type table<string, string[]> LSP name to the tools it relies on
 local servers = {
+    bashls = { "shellcheck", "shfmt" },
     jsonls = {},
     just = { "just" },
     lua_ls = { "stylua" },
