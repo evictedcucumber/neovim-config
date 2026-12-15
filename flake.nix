@@ -14,9 +14,19 @@
     in
     {
       devShells.x86_64-linux.default = pkgs.mkShell {
-        packages = [
-          pkgs.just
-          pkgs.stylua
+        packages = with pkgs; [
+          alejandra
+          bash-language-server
+          just
+          just-lsp
+          lua-language-server
+          nixd
+          rumdl
+          shellcheck
+          shfmt
+          stylua
+          tombi
+          vscode-langservers-extracted
         ];
       };
     };
