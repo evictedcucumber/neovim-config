@@ -1,7 +1,7 @@
 {
   "plugins": {
     "dracula-neovim": {
-      "rev": "add2f108c82b2c75a3e392609a57301dc8bf60e8",
+      "rev": "ce8161d9783e85506caf72ce2d1e19af1094eb65",
       "src": "https://github.com/evictedcucumber/dracula-neovim"
     },
     "mini.icons": {
