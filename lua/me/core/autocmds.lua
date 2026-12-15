@@ -14,34 +14,67 @@ vim.api.nvim_create_autocmd("BufReadPost", {
     end,
 })
 
-vim.api.nvim_create_autocmd("TextYankPost", {
-    group = vim.api.nvim_create_augroup("me_highlight_yank", { clear = true }),
-    pattern = "*",
-    callback = function()
-        vim.hl.on_yank({
-            higroup = "IncSearch",
-            timeout = 200,
-        })
+-- Treesitter and LSP skip buffers with this flag.
+vim.api.nvim_create_autocmd("BufReadPre", {
+    group = vim.api.nvim_create_augroup("me_large_file", { clear = true }),
+    callback = function(ev)
+        local stat = vim.uv.fs_stat(ev.match)
+        vim.b[ev.buf].large_file = stat ~= nil and stat.size > 1024 * 1024
     end,
 })
 
+vim.api.nvim_create_autocmd("TextYankPost", {
+    group = vim.api.nvim_create_augroup("me_highlight_yank", { clear = true }),
+    callback = function()
+        vim.hl.on_yank({ timeout = 200 })
+    end,
+})
+
+local secret_dirs = { "/tmp", "/var/tmp", "/dev/shm", "/run/user" }
+local function in_secret_dir(path)
+    for _, dir in ipairs(secret_dirs) do
+        if path == dir or vim.startswith(path, dir .. "/") then
+            return true
+        end
+    end
+    return false
+end
+local tmpdir = vim.env.TMPDIR and vim.fs.normalize(vim.env.TMPDIR)
+if tmpdir and not in_secret_dir(tmpdir) then
+    table.insert(secret_dirs, tmpdir)
+end
+
 local secret_patterns = {
-    "/tmp/*",
-    "/dev/shm/*",
-    "/run/user/*",
     "*.gpg",
     "*.asc",
     "*.age",
+    "*.pem",
+    "*.key",
+    ".env",
+    ".env.*",
+    "*/.ssh/*",
 }
-if vim.env.TMPDIR and not vim.startswith(vim.env.TMPDIR, "/tmp") then
-    table.insert(secret_patterns, vim.fs.joinpath(vim.env.TMPDIR, "*"))
+local shada_skip = {}
+for _, dir in ipairs(secret_dirs) do
+    table.insert(secret_patterns, dir .. "/*")
+    table.insert(shada_skip, "r" .. dir .. "/")
 end
+
+vim.opt.backupskip:append(secret_patterns)
+
+local function set_shada(items)
+    vim.o.shada = table.concat(vim.list_extend(items, shada_skip), ",")
+end
+set_shada({ "!", "'100", "<50", "s10", "h" })
+
 vim.api.nvim_create_autocmd({ "BufReadPre", "BufNewFile" }, {
     group = vim.api.nvim_create_augroup("me_secret_files", { clear = true }),
     pattern = secret_patterns,
     callback = function(ev)
         vim.bo[ev.buf].undofile = false
         vim.bo[ev.buf].swapfile = false
-        vim.o.shada = ""
+        -- 'shada' is global: once a secret file is open, stop saving
+        -- registers and history for the rest of the session.
+        set_shada({ "!", "'100", "<0", "s0", "h", ":0", "/0", "@0" })
     end,
 })
