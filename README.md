@@ -5,17 +5,22 @@ client and completion.
 
 - Two plugins: a Dracula colour scheme, and nvim-treesitter for parsers,
   highlighting, folds and indent.
-- Lua LSP with completion, inlay hints and diagnostics.
+- Lua and Nix LSP with completion, inlay hints and diagnostics.
+- `<leader>f` formats the file with the LSP, or with `formatprg` when no LSP
+  formats it, or else trims trailing whitespace and blank lines and converts
+  line endings to the OS default (CRLF on Windows, LF elsewhere); `gq`
+  formats a range where the formatter supports one.
 - No undo, swap, backup or history for secret files (`/tmp`, `*.gpg`, `.env`,
   `~/.ssh`, and similar).
 
 ## Requirements
 
 - Neovim 0.12 or later, and `git`
-- `lua-language-server`, for Lua LSP (skipped when missing)
+- `lua-language-server`, for Lua LSP, and `nixd` with `alejandra`, for Nix LSP
+  and formatting (each skipped when missing)
 - The `tree-sitter` CLI and a C compiler, to install parsers
 - `rg` (ripgrep), for `:grep`
-- `stylua`, for formatting Lua with `gq`
+- `stylua`, for formatting Lua
 - A Nerd Font, for the diagnostic signs
 - A clipboard tool: `wl-clipboard` or `xclip` on Linux, and `win32yank.exe` or
   the Windows `clip.exe` on WSL. Windows works without one.
