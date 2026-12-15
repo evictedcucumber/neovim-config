@@ -8,3 +8,7 @@ default:
 # Format Lua files with stylua
 fmt:
     stylua .
+
+# Check Lua formatting with stylua
+check:
+    stylua --check .
