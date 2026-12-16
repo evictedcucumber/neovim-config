@@ -1,6 +1,7 @@
 ---@type table<string, string[]> LSP name to the tools it relies on
 local servers = {
     bashls = { "shellcheck", "shfmt" },
+    hledger_lsp = { "hledger-fmt" },
     html = {},
     jsonls = {},
     just = { "just" },

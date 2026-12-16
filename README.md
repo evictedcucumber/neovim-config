@@ -6,7 +6,7 @@ client and completion.
 - Two plugins: a Dracula colour scheme, and nvim-treesitter for parsers,
   highlighting, folds and indent.
 - LSP with completion, inlay hints and diagnostics for Lua, Nix, TOML, JSON,
-  YAML, HTML, Python, justfiles, Markdown and shell.
+  YAML, HTML, Python, justfiles, Markdown, shell and hledger journals.
 - `<leader>f` formats the file with the LSP, or with `formatprg` when no LSP
   formats it, or else trims trailing whitespace and blank lines and converts
   line endings to the OS default (CRLF on Windows, LF elsewhere); `gq`
@@ -28,6 +28,7 @@ client and completion.
   - `just-lsp` with `just` for justfiles
   - `rumdl` for Markdown
   - `bash-language-server` with `shellcheck` and `shfmt` for shell
+  - `hledger-lsp` with `hledger-fmt` for hledger journals
 - The `tree-sitter` CLI and a C compiler, to install parsers
 - `rg` (ripgrep), for `:grep`
 - `stylua`, for formatting Lua
@@ -83,6 +84,9 @@ devShells.x86_64-linux.default = pkgs.mkShell {
     bash-language-server
     shellcheck
     shfmt
+    # hledger journals
+    hledger-lsp
+    hledger-fmt
   ];
 };
 ```
