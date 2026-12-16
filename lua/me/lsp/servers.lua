@@ -9,6 +9,7 @@ local servers = {
     nixd = { "alejandra" },
     ruff = {},
     rumdl = {},
+    rust_analyzer = { "cargo", "rustfmt", "cargo-clippy" },
     tombi = {},
     ty = {},
     yamlls = {},
