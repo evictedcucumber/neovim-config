@@ -28,6 +28,7 @@
         stylua
         tombi
         vscode-langservers-extracted
+        yaml-language-server
       ];
     };
   };

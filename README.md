@@ -22,6 +22,7 @@ client and completion.
   - `nixd` with `alejandra` for Nix
   - `tombi` for TOML
   - `vscode-json-language-server` (from `vscode-langservers-extracted`) for JSON
+  - `yaml-language-server` for YAML
   - `just-lsp` with `just` for justfiles
   - `rumdl` for Markdown
   - `bash-language-server` with `shellcheck` and `shfmt` for shell

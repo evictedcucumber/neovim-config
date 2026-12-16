@@ -7,6 +7,7 @@ local servers = {
     nixd = { "alejandra" },
     rumdl = {},
     tombi = {},
+    yamlls = {},
 }
 
 local function warn_missing(exe, what)
