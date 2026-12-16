@@ -46,9 +46,9 @@ The first start installs the plugins and the parser for each filetype you open.
 
 ## Development
 
-`nix develop` gives a shell with `just` and every language server and
-formatter listed under Requirements. `just --list` shows the recipes: `just fmt`
-formats the files and `just check` checks them.
+`nix develop` gives a shell with `just` and the language servers and formatters
+for this repo's own files. `just --list` shows the recipes: `just fmt` formats
+the files and `just check` checks them.
 
 ## Using the language servers in a project
 
