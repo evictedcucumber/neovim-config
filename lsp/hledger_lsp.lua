@@ -11,6 +11,7 @@ return {
         hledger = {
             features = { formatting = false },
             completion = { accountScope = "all" },
+            diagnostics = { accountCheck = "strict" },
         },
     },
 }
