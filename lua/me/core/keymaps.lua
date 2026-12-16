@@ -36,6 +36,9 @@ vim.keymap.set(
 -- become the OS default: CRLF on Windows, LF elsewhere (WSL included).
 vim.keymap.set("n", "<leader>f", function()
     local bufnr = vim.api.nvim_get_current_buf()
+    if vim.bo[bufnr].buftype ~= "" then
+        return
+    end
     local method = "textDocument/formatting"
     if #vim.lsp.get_clients({ bufnr = bufnr, method = method }) > 0 then
         vim.lsp.buf.format({ bufnr = bufnr })
