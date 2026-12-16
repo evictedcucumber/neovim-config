@@ -9,10 +9,8 @@ return {
     end,
     settings = {
         hledger = {
-            features = {
-                formatting = false,
-                completion = { accountScope = "all" },
-            },
+            features = { formatting = false },
+            completion = { accountScope = "all" },
         },
     },
 }
