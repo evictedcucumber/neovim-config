@@ -9,7 +9,11 @@ if not ok then
     vim.notify(tostring(err), vim.log.levels.WARN)
 end
 
-for _, mod in ipairs({ "plugins.colourscheme", "plugins.treesitter", "plugins.harpoon" }) do
+for _, mod in ipairs({
+    "plugins.colourscheme",
+    "plugins.treesitter",
+    "plugins.harpoon",
+}) do
     local loaded, load_err = pcall(require, mod)
     if not loaded then
         vim.notify(tostring(load_err), vim.log.levels.WARN)
