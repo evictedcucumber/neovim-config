@@ -6,7 +6,7 @@ client and completion.
 - Two plugins: a Dracula colour scheme, and nvim-treesitter for parsers,
   highlighting, folds and indent.
 - LSP with completion, inlay hints and diagnostics for Lua, Nix, TOML, JSON,
-  justfiles, Markdown and shell.
+  YAML, HTML, Python, justfiles, Markdown and shell.
 - `<leader>f` formats the file with the LSP, or with `formatprg` when no LSP
   formats it, or else trims trailing whitespace and blank lines and converts
   line endings to the OS default (CRLF on Windows, LF elsewhere); `gq`
@@ -21,7 +21,8 @@ client and completion.
   - `lua-language-server` for Lua
   - `nixd` with `alejandra` for Nix
   - `tombi` for TOML
-  - `vscode-json-language-server` (from `vscode-langservers-extracted`) for JSON
+  - `vscode-json-language-server` and `vscode-html-language-server` (from
+    `vscode-langservers-extracted`) for JSON and HTML
   - `yaml-language-server` for YAML
   - `ruff` and `ty` for Python
   - `just-lsp` with `just` for justfiles
