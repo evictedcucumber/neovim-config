@@ -11,7 +11,6 @@ vim.diagnostic.config({
         },
     },
     virtual_text = { source = "if_many", spacing = 2, current_line = false },
-    virtual_lines = { current_line = true },
     jump = {
         on_jump = function(_, bufnr)
             vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor" })
