@@ -49,3 +49,43 @@ The first start installs the plugins and the parser for each filetype you open.
 `nix develop` gives a shell with `just` and every language server and
 formatter listed under Requirements. `just --list` shows the recipes: `just fmt`
 formats the files and `just check` checks them.
+
+## Using the language servers in a project
+
+Neovim starts each language server it finds on `PATH`, so a project can supply
+them through its dev shell instead of a global install. Add the packages for the
+project's languages to the dev shell in its `flake.nix`:
+
+```nix
+devShells.x86_64-linux.default = pkgs.mkShell {
+  packages = with pkgs; [
+    # Lua
+    lua-language-server
+    stylua
+    # Nix
+    nixd
+    alejandra
+    # TOML
+    tombi
+    # JSON and HTML
+    vscode-langservers-extracted
+    # YAML
+    yaml-language-server
+    # Python
+    ruff
+    ty
+    # justfiles
+    just-lsp
+    just
+    # Markdown
+    rumdl
+    # Shell
+    bash-language-server
+    shellcheck
+    shfmt
+  ];
+};
+```
+
+With `use flake` in the project's `.envrc` and Neovim started from a direnv
+shell, the servers start when you open the project's files.
