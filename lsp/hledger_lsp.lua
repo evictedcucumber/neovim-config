@@ -10,7 +10,7 @@ return {
     settings = {
         hledger = {
             features = { formatting = false },
-            completion = { accountScope = "all" },
+            completion = { accountScope = "all", maxResults = 100 },
             diagnostics = { accountCheck = "strict" },
         },
     },
