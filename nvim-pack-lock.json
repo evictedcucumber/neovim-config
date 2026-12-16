@@ -1,12 +1,12 @@
 {
   "plugins": {
     "dracula-neovim": {
-      "rev": "ce8161d9783e85506caf72ce2d1e19af1094eb65",
+      "rev": "9fff50a146ae808c670fca22594605ccb22c5b34",
       "src": "https://github.com/evictedcucumber/dracula-neovim"
     },
     "harpoon": {
-      "rev": "87b1a3506211538f460786c23f98ec63ad9af4e5",
-      "src": "https://github.com/ThePrimeagen/harpoon"
+      "rev": "ce1f22d35968156f93898d7c74fcc3220d1df6b4",
+      "src": "https://github.com/evictedcucumber/harpoon"
     },
     "nvim-treesitter": {
       "rev": "194492ac65136f5ad94e1815624cc8c2c59851c1",
