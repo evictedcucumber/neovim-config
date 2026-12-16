@@ -5,8 +5,10 @@ local servers = {
     just = { "just" },
     lua_ls = { "stylua" },
     nixd = { "alejandra" },
+    ruff = {},
     rumdl = {},
     tombi = {},
+    ty = {},
     yamlls = {},
 }
 

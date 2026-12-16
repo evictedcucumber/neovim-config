@@ -22,11 +22,13 @@
         just-lsp
         lua-language-server
         nixd
+        ruff
         rumdl
         shellcheck
         shfmt
         stylua
         tombi
+        ty
         vscode-langservers-extracted
         yaml-language-server
       ];
