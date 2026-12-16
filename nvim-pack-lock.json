@@ -1,7 +1,7 @@
 {
   "plugins": {
     "dracula-neovim": {
-      "rev": "7f56202db2aae88c4d61c12e412f37a7803c9a66",
+      "rev": "a1c6a3d1cd52411d6dd7a9f667ea7a5d199887dd",
       "src": "https://github.com/evictedcucumber/dracula-neovim"
     },
     "fzf-lua": {
@@ -11,6 +11,14 @@
     "harpoon": {
       "rev": "ce1f22d35968156f93898d7c74fcc3220d1df6b4",
       "src": "https://github.com/evictedcucumber/harpoon"
+    },
+    "mini.icons": {
+      "rev": "5d58117d176c133f4cb5585ec8cb3450881c89a0",
+      "src": "https://github.com/nvim-mini/mini.icons"
+    },
+    "mini.statusline": {
+      "rev": "5b71f198cf3a2039d1786362274316841379b665",
+      "src": "https://github.com/nvim-mini/mini.statusline"
     },
     "nvim-treesitter": {
       "rev": "194492ac65136f5ad94e1815624cc8c2c59851c1",
