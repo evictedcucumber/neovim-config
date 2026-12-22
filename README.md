@@ -3,8 +3,9 @@
 A small Neovim config built on Neovim's own plugin manager (`vim.pack`), LSP
 client and completion.
 
-- Two plugins: a Dracula colour scheme, and nvim-treesitter for parsers,
-  highlighting, folds and indent.
+- A few plugins: a Dracula colour scheme, nvim-treesitter for parsers,
+  highlighting, folds and indent, fzf-lua for searching files, harpoon for
+  jumping between marked files, and mini.statusline with mini.icons.
 - LSP with completion, inlay hints and diagnostics for Lua, Nix, TOML, JSON,
   YAML, HTML, Python, Rust, justfiles, Markdown, shell and hledger journals.
 - `<leader>f` formats the file with the LSP, or with `formatprg` when no LSP
@@ -34,9 +35,10 @@ client and completion.
   - `bash-language-server` with `shellcheck` and `shfmt` for shell
   - `hledger-lsp` with `hledger-fmt` for hledger journals
 - The `tree-sitter` CLI and a C compiler, to install parsers
+- `fzf`, for searching files
 - `rg` (ripgrep), for `:grep`
 - `stylua`, for formatting Lua
-- A Nerd Font, for the diagnostic signs
+- A Nerd Font, for the icons and diagnostic signs
 - A clipboard tool: `wl-clipboard` or `xclip` on Linux, and `win32yank.exe` or
   the Windows `clip.exe` on WSL. Windows works without one.
 
@@ -51,52 +53,23 @@ The first start installs the plugins and the parser for each filetype you open.
 
 ## Development
 
-`nix develop` gives a shell with `just` and the language servers and formatters
-for this repo's own files. `just --list` shows the recipes: `just fmt` formats
-the files and `just check` checks them.
+`nix develop` gives a shell with the tools for this repo's own files, and
+installs the git hooks. `just --list` shows the recipes: `just fmt` formats the
+files and `just check` checks them.
 
 ## Using the language servers in a project
 
 Neovim starts each language server it finds on `PATH`, so a project can supply
-them through its dev shell instead of a global install. Add the packages for the
-project's languages to the dev shell in its `flake.nix`:
+them through its dev shell instead of a global install. Add the servers listed
+under [Requirements](#requirements) for the project's languages to the dev shell
+in its `flake.nix`, for example:
 
 ```nix
 devShells.x86_64-linux.default = pkgs.mkShell {
   packages = with pkgs; [
-    # Lua
-    lua-language-server
-    stylua
-    # Nix
-    nixd
-    alejandra
-    # TOML
-    tombi
-    # JSON and HTML
-    vscode-langservers-extracted
-    # YAML
-    yaml-language-server
     # Python
     ruff
     ty
-    # Rust: usually the project's own toolchain
-    rust-analyzer
-    cargo
-    rustc
-    rustfmt
-    clippy
-    # justfiles
-    just-lsp
-    just
-    # Markdown
-    rumdl
-    # Shell
-    bash-language-server
-    shellcheck
-    shfmt
-    # hledger journals
-    hledger-lsp
-    hledger-fmt
   ];
 };
 ```
