@@ -22,7 +22,7 @@ fmt:
     run tombi format .
     run rumdl fmt .
     run shfmt --write .envrc
-    run just --fmt --unstable
+    run just --fmt
 
 # Check formatting of all files
 check:
@@ -31,4 +31,4 @@ check:
     tombi format --check .
     rumdl fmt --check .
     shfmt --diff .envrc
-    just --fmt --check --unstable
+    just --fmt --check
