@@ -20,16 +20,15 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
         local function opts(desc)
             ---@type vim.keymap.set.Opts
-            return {
-                buffer = bufnr,
-                desc = desc,
-                silent = true,
-            }
+            return { buffer = bufnr, desc = desc }
         end
 
-        vim.keymap.set("n", "grd", function()
-            vim.diagnostic.setloclist()
-        end, opts("Show all [D]iagnostics"))
+        vim.keymap.set(
+            "n",
+            "grd",
+            vim.diagnostic.setloclist,
+            opts("Show all [D]iagnostics")
+        )
 
         if client:supports_method("textDocument/inlayHint", bufnr) then
             vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
