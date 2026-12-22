@@ -1,0 +1,26 @@
+pre-commit:
+  parallel: true
+  jobs:
+    - name: stylua
+      glob: "*.lua"
+      run: stylua --check {staged_files}
+    - name: alejandra
+      glob: "*.nix"
+      run: alejandra --quiet --check {staged_files}
+    - name: tombi
+      glob: "*.toml"
+      run: tombi format --check {staged_files}
+    - name: rumdl
+      glob: "*.md"
+      run: rumdl fmt --check {staged_files}
+    - name: shfmt
+      glob: ".envrc"
+      run: shfmt --diff {staged_files}
+    - name: just
+      glob: "justfile"
+      run: just --fmt --check
+
+pre-push:
+  jobs:
+    - name: check
+      run: just check

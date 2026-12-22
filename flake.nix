@@ -20,6 +20,7 @@
         bash-language-server
         just
         just-lsp
+        lefthook
         lua-language-server
         nixd
         rumdl
@@ -29,6 +30,7 @@
         tombi
         vscode-langservers-extracted
       ];
+      shellHook = "lefthook install >/dev/null";
     };
   };
 }
