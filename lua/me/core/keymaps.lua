@@ -30,10 +30,34 @@ vim.keymap.set(
     { desc = "[P]aste from Clipboard" }
 )
 
+---Run 'formatprg' on `lines`.
+---@param prg string
+---@param lines string[]
+---@return integer code
+---@return string stdout
+---@return string stderr
+local function run_formatprg(prg, lines)
+    local output = {}
+    local function collect(_, data, stream)
+        output[stream] = table.concat(data, "\n"):gsub("\r\n", "\n")
+    end
+    -- `gq` runs 'formatprg' through `:!`, which needs these escaped.
+    local cmd = prg:gsub("\\([!%%#])", "%1")
+    -- Unlike vim.system(), jobstart() applies 'shellcmdflag' and 'shellxquote'.
+    local job = vim.fn.jobstart(cmd, {
+        stdout_buffered = true,
+        stderr_buffered = true,
+        on_stdout = collect,
+        on_stderr = collect,
+    })
+    vim.fn.chansend(job, table.concat(lines, "\n") .. "\n")
+    vim.fn.chanclose(job, "stdin")
+    local code = vim.fn.jobwait({ job })[1]
+    return code, output.stdout, output.stderr
+end
+
 -- Formatting lives in the LSP where it can; a formatter the LSP can't run is
 -- set as 'formatprg' in after/ftplugin, only if it formats a range for `gq`.
--- Without either, trailing whitespace and blank lines go and line endings
--- become the OS default: CRLF on Windows, LF elsewhere (WSL included).
 vim.keymap.set("n", "<leader>f", function()
     local bufnr = vim.api.nvim_get_current_buf()
     if vim.bo[bufnr].buftype ~= "" then
@@ -55,15 +79,12 @@ vim.keymap.set("n", "<leader>f", function()
         return
     end
     local lines = vim.api.nvim_buf_get_lines(bufnr, 0, -1, true)
-    local result = vim.system({ vim.o.shell, vim.o.shellcmdflag, prg }, {
-        stdin = lines,
-        text = true,
-    }):wait()
-    if result.code ~= 0 then
-        vim.notify(result.stderr or result.stdout, vim.log.levels.ERROR)
+    local code, stdout, stderr = run_formatprg(prg, lines)
+    if code ~= 0 then
+        vim.notify(stderr ~= "" and stderr or stdout, vim.log.levels.ERROR)
         return
     end
-    local formatted = vim.split(result.stdout:gsub("\n$", ""), "\n")
+    local formatted = vim.split(stdout:gsub("\n$", ""), "\n")
     if vim.deep_equal(formatted, lines) then
         return
     end
