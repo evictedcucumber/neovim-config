@@ -36,16 +36,15 @@ vim.api.nvim_create_autocmd("FileType", {
             then
                 local wins = vim.fn.win_findbuf(ev.buf)
                 for _, win in ipairs(wins) do
-                    vim.wo[win][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+                    vim.wo[win][0].foldexpr = vim.treesitter.foldexpr
                 end
                 -- The async install can finish while the buffer is hidden.
                 if #wins == 0 then
                     vim.api.nvim_create_autocmd("BufWinEnter", {
-                        buffer = ev.buf,
+                        buf = ev.buf,
                         once = true,
                         callback = function()
-                            vim.wo[0][0].foldexpr =
-                                "v:lua.vim.treesitter.foldexpr()"
+                            vim.wo[0][0].foldexpr = vim.treesitter.foldexpr
                         end,
                     })
                 end

@@ -46,23 +46,23 @@ vim.api.nvim_create_autocmd("LspAttach", {
             and not vim.treesitter.highlighter.active[bufnr]
         then
             for _, win in ipairs(vim.fn.win_findbuf(bufnr)) do
-                vim.wo[win][0].foldexpr = "v:lua.vim.lsp.foldexpr()"
+                vim.wo[win][0].foldexpr = vim.lsp.foldexpr
             end
         end
 
         if client:supports_method("textDocument/documentHighlight", bufnr) then
             vim.api.nvim_clear_autocmds({
                 group = highlight_augroup,
-                buffer = bufnr,
+                buf = bufnr,
             })
             vim.api.nvim_create_autocmd("CursorHold", {
                 group = highlight_augroup,
-                buffer = bufnr,
+                buf = bufnr,
                 callback = vim.lsp.buf.document_highlight,
             })
             vim.api.nvim_create_autocmd({ "CursorMoved", "InsertEnter" }, {
                 group = highlight_augroup,
-                buffer = bufnr,
+                buf = bufnr,
                 callback = vim.lsp.buf.clear_references,
             })
         end
@@ -95,7 +95,7 @@ vim.api.nvim_create_autocmd("LspDetach", {
         vim.lsp.util.buf_clear_references(ev.buf)
         vim.api.nvim_clear_autocmds({
             group = highlight_augroup,
-            buffer = ev.buf,
+            buf = ev.buf,
         })
     end,
 })
