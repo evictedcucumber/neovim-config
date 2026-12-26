@@ -3,6 +3,7 @@ vim.o.relativenumber = true
 
 vim.o.cursorline = true
 vim.o.scrolloff = 10
+vim.o.scrolloffpad = 1
 vim.o.sidescrolloff = 10
 vim.o.wrap = false
 
