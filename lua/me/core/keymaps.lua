@@ -7,6 +7,13 @@ vim.keymap.set("n", "N", "Nzzzv", { desc = "Previous Search Result" })
 vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = "Scroll Down Half-Page" })
 vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Scroll Up Half-Page" })
 
+vim.keymap.set(
+    "n",
+    "-",
+    "<Plug>(nvim-dir-up)",
+    { desc = "Open Parent Directory" }
+)
+
 vim.keymap.set("x", "<", "<gv", { desc = "Indent Left" })
 vim.keymap.set("x", ">", ">gv", { desc = "Indent Right" })
 
