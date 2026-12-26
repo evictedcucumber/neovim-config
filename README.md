@@ -20,7 +20,7 @@ client and completion.
 
 ## Requirements
 
-- Neovim 0.12 or later, and `git`
+- Neovim 0.13 or later, and `git`
 - Language servers, each skipped when missing:
   - `lua-language-server` for Lua
   - `nixd` with `alejandra` for Nix

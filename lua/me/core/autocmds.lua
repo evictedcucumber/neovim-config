@@ -23,10 +23,10 @@ vim.api.nvim_create_autocmd("BufReadPre", {
     end,
 })
 
-vim.api.nvim_create_autocmd("TextYankPost", {
-    group = vim.api.nvim_create_augroup("me_highlight_yank", { clear = true }),
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
+    group = vim.api.nvim_create_augroup("me_highlight_op", { clear = true }),
     callback = function()
-        vim.hl.on_yank({ timeout = 200 })
+        vim.hl.hl_op({ timeout = 200 })
     end,
 })
 
