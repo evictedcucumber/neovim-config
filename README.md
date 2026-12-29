@@ -76,3 +76,7 @@ devShells.x86_64-linux.default = pkgs.mkShell {
 
 With `use flake` in the project's `.envrc` and Neovim started from a direnv
 shell, the servers start when you open the project's files.
+
+`rust-analyzer` can run a project's own code, so Neovim asks before starting it
+in a repository for the first time. Choose "allow" to start it from then on, or
+"deny" to never be asked again.
