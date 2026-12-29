@@ -22,6 +22,11 @@ vim.api.nvim_create_autocmd("FileType", {
     group = augroup,
     callback = function(ev)
         if vim.b[ev.buf].large_file then
+            -- Some of Neovim's own ftplugins start Treesitter.
+            vim.treesitter.stop(ev.buf)
+            for _, win in ipairs(vim.fn.win_findbuf(ev.buf)) do
+                vim.wo[win][0].foldexpr = "0"
+            end
             return
         end
         local lang = vim.treesitter.language.get_lang(ev.match)
