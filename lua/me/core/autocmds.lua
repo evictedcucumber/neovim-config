@@ -40,7 +40,7 @@ local function in_secret_dir(path)
     return false
 end
 local tmpdir = vim.env.TMPDIR and vim.fs.normalize(vim.env.TMPDIR)
-if tmpdir and not in_secret_dir(tmpdir) then
+if tmpdir and tmpdir ~= "" and not in_secret_dir(tmpdir) then
     table.insert(secret_dirs, tmpdir)
 end
 
@@ -50,9 +50,31 @@ local secret_patterns = {
     "*.age",
     "*.pem",
     "*.key",
-    ".env",
+    "*.p12",
+    "*.pfx",
+    "*.env",
     ".env.*",
+    ".envrc",
+    "*.tfstate",
+    "*.tfstate.*",
+    ".git-credentials",
+    ".netrc",
+    ".npmrc",
+    ".pgpass",
+    ".pypirc",
+    "*/.aws/*",
+    "*/.azure/*",
+    "*/.cargo/credentials*",
+    "*/.claude/.credentials.json",
+    "*/.config/age/*",
+    "*/.config/gcloud/*",
+    "*/.config/gh/hosts.yml",
+    "*/.config/sops/*",
+    "*/.docker/config.json",
+    "*/.gnupg/*",
+    "*/.kube/*",
     "*/.ssh/*",
+    "*/.terraform.d/credentials.tfrc.json",
 }
 local shada_skip = {}
 for _, dir in ipairs(secret_dirs) do
@@ -62,19 +84,27 @@ end
 
 vim.opt.backupskip:append(secret_patterns)
 
-local function set_shada(items)
-    vim.o.shada = table.concat(vim.list_extend(items, shada_skip), ",")
-end
-set_shada({ "!", "'100", "<50", "s10", "h" })
+vim.o.shada = table.concat(
+    vim.list_extend({ "!", "'100", "<50", "s10", "h" }, shada_skip),
+    ","
+)
 
-vim.api.nvim_create_autocmd({ "BufReadPre", "BufNewFile" }, {
+vim.api.nvim_create_autocmd({
+    "BufReadPre",
+    "BufNewFile",
+    "BufFilePost",
+    "BufWritePre",
+    "FileReadPre",
+    "FileWritePre",
+    "FileAppendPre",
+}, {
     group = vim.api.nvim_create_augroup("me_secret_files", { clear = true }),
     pattern = secret_patterns,
     callback = function(ev)
         vim.bo[ev.buf].undofile = false
         vim.bo[ev.buf].swapfile = false
-        -- 'shada' is global: once a secret file is open, stop saving
-        -- registers and history for the rest of the session.
-        set_shada({ "!", "'100", "<0", "s0", "h", ":0", "/0", "@0" })
+        -- ShaDa is global, so save nothing more this session. Zero limits in
+        -- 'shada' would also erase the history that is already saved.
+        vim.o.shadafile = "NONE"
     end,
 })

@@ -16,7 +16,7 @@ client and completion.
   `<leader>tt` a floating terminal that keeps running while hidden (`<C-q>`
   hides it from terminal mode).
 - No undo, swap, backup or history for secret files (`/tmp`, `*.gpg`, `.env`,
-  `~/.ssh`, and similar).
+  `~/.ssh`, `~/.aws`, and similar).
 
 ## Requirements
 
