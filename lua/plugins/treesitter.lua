@@ -18,6 +18,42 @@ vim.api.nvim_create_autocmd("UIEnter", {
     end,
 })
 
+-- Install one parser at a time: nvim-treesitter blocks the editor when two
+-- installs need the same parser, including a shared dependency.
+local install_queue = {}
+local on_installed = {} ---@type table<string, fun()[]|false>
+
+local function install_next()
+    local lang = install_queue[1]
+    if not lang then
+        return
+    end
+    ts.install(lang):await(vim.schedule_wrap(function()
+        table.remove(install_queue, 1)
+        local callbacks = on_installed[lang] or {}
+        -- Don't retry a failed install until Neovim restarts.
+        on_installed[lang] = false
+        install_next()
+        for _, callback in ipairs(callbacks) do
+            callback()
+        end
+    end))
+end
+
+---@param lang string
+---@param callback fun()
+local function install(lang, callback)
+    if on_installed[lang] then
+        table.insert(on_installed[lang], callback)
+    elseif on_installed[lang] == nil then
+        on_installed[lang] = { callback }
+        table.insert(install_queue, lang)
+        if #install_queue == 1 then
+            install_next()
+        end
+    end
+end
+
 vim.api.nvim_create_autocmd("FileType", {
     group = augroup,
     callback = function(ev)
@@ -63,7 +99,7 @@ vim.api.nvim_create_autocmd("FileType", {
         if vim.list_contains(ts.get_installed(), lang) then
             start()
         elseif has_cli and vim.list_contains(available, lang) then
-            ts.install(lang):await(vim.schedule_wrap(start))
+            install(lang, start)
         end
     end,
 })
