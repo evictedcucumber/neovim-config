@@ -53,8 +53,10 @@ vim.api.nvim_create_autocmd("FileType", {
                         end,
                     })
                 end
-                vim.bo[ev.buf].indentexpr =
-                    'v:lua.require"nvim-treesitter".indentexpr()'
+                if vim.treesitter.query.get(lang, "indents") then
+                    vim.bo[ev.buf].indentexpr =
+                        'v:lua.require"nvim-treesitter".indentexpr()'
+                end
             end
         end
 
