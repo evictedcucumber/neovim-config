@@ -11,12 +11,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
         if not client then
             return
         end
-        if vim.b[bufnr].large_file then
-            vim.schedule(function()
-                vim.lsp.buf_detach_client(bufnr, client.id)
-            end)
-            return
-        end
 
         local function opts(desc)
             ---@type vim.keymap.set.Opts
