@@ -37,7 +37,9 @@ vim.keymap.set(
     { desc = "[P]aste from Clipboard" }
 )
 
----Run 'formatprg' on `lines`.
+local format_timeout_ms = 10000
+
+---Run 'formatprg' on `lines`. `code` is negative if it didn't finish.
 ---@param prg string
 ---@param lines string[]
 ---@return integer code
@@ -57,9 +59,17 @@ local function run_formatprg(prg, lines)
         on_stdout = collect,
         on_stderr = collect,
     })
+    if job <= 0 then
+        return -1, "", "Could not start the formatter: " .. cmd
+    end
     vim.fn.chansend(job, table.concat(lines, "\n") .. "\n")
     vim.fn.chanclose(job, "stdin")
-    local code = vim.fn.jobwait({ job })[1]
+    local code = vim.fn.jobwait({ job }, format_timeout_ms)[1]
+    if code < 0 then
+        vim.fn.jobstop(job)
+        local reason = code == -1 and "timed out" or "was interrupted"
+        return code, "", ("The formatter %s: %s"):format(reason, cmd)
+    end
     return code, output.stdout, output.stderr
 end
 
