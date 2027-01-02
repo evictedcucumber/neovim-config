@@ -32,7 +32,7 @@ client and completion.
   - `rust-analyzer` with `cargo`, `rustfmt` and `clippy` for Rust
   - `just-lsp` with `just` for justfiles
   - `rumdl` for Markdown
-  - `bash-language-server` with `shellcheck` and `shfmt` for shell
+  - `bash-language-server` with `shellcheck` and `shfmt` for shell and Bats
   - `hledger-lsp` with `hledger-fmt` for hledger journals
 - The `tree-sitter` CLI and a C compiler, to install parsers
 - `fzf`, for searching files
