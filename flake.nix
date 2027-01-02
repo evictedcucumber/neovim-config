@@ -29,6 +29,7 @@
         stylua
         tombi
         vscode-langservers-extracted
+        yaml-language-server
       ];
       shellHook = "lefthook install >/dev/null";
     };
