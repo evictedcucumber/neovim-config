@@ -3,9 +3,8 @@ return {
     cmd = { "vscode-html-language-server", "--stdio" },
     filetypes = { "html" },
     root_markers = { ".git" },
-    -- The server only offers formatting when the client asks for it.
     init_options = {
-        provideFormatter = true,
+        provideFormatter = false,
         embeddedLanguages = { css = true, javascript = true },
         configurationSection = { "html", "css", "javascript" },
     },

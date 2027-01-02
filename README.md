@@ -38,6 +38,7 @@ client and completion.
 - `fzf`, for searching files
 - `rg` (ripgrep), for `:grep`
 - `stylua`, for formatting Lua
+- `prettier`, for formatting HTML
 - A Nerd Font, for the icons and diagnostic signs
 - A clipboard tool: `wl-clipboard` or `xclip` on Linux, and `win32yank.exe` or
   the Windows `clip.exe` on WSL. Windows works without one.
