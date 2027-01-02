@@ -21,6 +21,7 @@ fmt:
     run alejandra --quiet .
     run tombi format .
     run rumdl fmt .
+    run prettier --write '**/*.{json,yaml,yml}'
     run shfmt --write .envrc
     run just --fmt
 
@@ -30,5 +31,6 @@ check:
     alejandra --quiet --check .
     tombi format --check .
     rumdl fmt --check .
+    prettier --check '**/*.{json,yaml,yml}'
     shfmt --diff .envrc
     just --fmt --check

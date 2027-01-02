@@ -23,6 +23,7 @@
         lefthook
         lua-language-server
         nixd
+        prettier
         rumdl
         shellcheck
         shfmt

@@ -13,6 +13,9 @@ pre-commit:
     - name: rumdl
       glob: "*.md"
       run: rumdl fmt --check {staged_files}
+    - name: prettier
+      glob: "*.{json,yaml,yml}"
+      run: prettier --check {staged_files}
     - name: shfmt
       glob: ".envrc"
       run: shfmt --diff {staged_files}

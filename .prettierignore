@@ -1,0 +1,4 @@
+# Generated files
+.rumdl_cache/
+flake.lock
+nvim-pack-lock.json
